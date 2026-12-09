@@ -1,0 +1,23 @@
+{
+ "n": 57477,
+ "n_models": 64,
+ "tie_fraction": 0.30901056074603755,
+ "slab": {
+  "n": 8161,
+  "p_tie": 0.3368459747579953,
+  "nu_hat": 2.015890613451589,
+  "note": "model-free: Davidson and Rao-Kupper agree at xi = 0"
+ },
+ "global_mle": {
+  "davidson": {
+   "nu_hat": 1.9998722891393375,
+   "nu_hat_bounded": 1.9998724181757985,
+   "nll_per_pair": 1.0542779559513273
+  },
+  "rk": {
+   "nu_hat": 1.974544218083211,
+   "nu_hat_bounded": 1.974544354431228,
+   "nll_per_pair": 1.0512709236258115
+  }
+ }
+}

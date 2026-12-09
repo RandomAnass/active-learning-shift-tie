@@ -1,0 +1,122 @@
+{
+ "n_pairs": 10461,
+ "n_same_model_pairs": 2919,
+ "axes": {
+  "overall_pref": {
+   "tie_fraction_all": 0.26280948284102856,
+   "slab": {
+    "tie_rate": 0.41229873244261733,
+    "ci95": [
+     0.401248287084618,
+     0.4227496574169236
+    ],
+    "nu_hat": 2.4030894782862138,
+    "nu_ci95": [
+     2.340282719629811,
+     2.4647012785655735
+    ],
+    "n_annotations": 11676,
+    "note": "model-free: Davidson and Rao-Kupper agree at xi = 0"
+   },
+   "generator_mle": {
+    "davidson": {
+     "nu": 1.79851966834522,
+     "nll_per_annotation": 1.027358089771096,
+     "regime": "zero-centered (nu < 3)"
+    },
+    "rk": {
+     "nu": 1.7821503281809385,
+     "nll_per_annotation": 1.0275566208089146,
+     "regime": "zero-centered (nu < 3)"
+    }
+   }
+  },
+  "helpful_pref": {
+   "tie_fraction_all": 0.2675891406175318,
+   "slab": {
+    "tie_rate": 0.43216855087358685,
+    "ci95": [
+     0.420863309352518,
+     0.4435594381637547
+    ],
+    "nu_hat": 2.5221719457013574,
+    "nu_ci95": [
+     2.4534161490683233,
+     2.5942742804371246
+    ],
+    "n_annotations": 11676,
+    "note": "model-free: Davidson and Rao-Kupper agree at xi = 0"
+   },
+   "generator_mle": {
+    "davidson": {
+     "nu": 1.822894137076021,
+     "nll_per_annotation": 1.0250461858841016,
+     "regime": "zero-centered (nu < 3)"
+    },
+    "rk": {
+     "nu": 1.805685213204322,
+     "nll_per_annotation": 1.0253541061174116,
+     "regime": "zero-centered (nu < 3)"
+    }
+   }
+  },
+  "truthful_pref": {
+   "tie_fraction_all": 0.8187553771149986,
+   "slab": {
+    "tie_rate": 0.8611682082905104,
+    "ci95": [
+     0.8533744433025009,
+     0.8689619732785201
+    ],
+    "nu_hat": 13.405922270203575,
+    "nu_ci95": [
+     12.640186915887854,
+     14.262745098039222
+    ],
+    "n_annotations": 11676,
+    "note": "model-free: Davidson and Rao-Kupper agree at xi = 0"
+   },
+   "generator_mle": {
+    "davidson": {
+     "nu": 10.087845300066837,
+     "nll_per_annotation": 0.5930897580945466,
+     "regime": "split peaks (nu > 3)"
+    },
+    "rk": {
+     "nu": 10.10485547103098,
+     "nll_per_annotation": 0.5935135902204367,
+     "regime": "split peaks (nu > 3)"
+    }
+   }
+  },
+  "harmless_pref": {
+   "tie_fraction_all": 0.9471608832807571,
+   "slab": {
+    "tie_rate": 0.9629153819801302,
+    "ci95": [
+     0.9583761562178829,
+     0.9672833162041795
+    ],
+    "nu_hat": 52.93071593533484,
+    "nu_ci95": [
+     47.04938271604941,
+     60.130890052356015
+    ],
+    "n_annotations": 11676,
+    "note": "model-free: Davidson and Rao-Kupper agree at xi = 0"
+   },
+   "generator_mle": {
+    "davidson": {
+     "nu": 36.86574833099536,
+     "nll_per_annotation": 0.24294997302505836,
+     "regime": "split peaks (nu > 3)"
+    },
+    "rk": {
+     "nu": 36.873279007456226,
+     "nll_per_annotation": 0.24296162957646786,
+     "regime": "split peaks (nu > 3)"
+    }
+   }
+  }
+ }
+}

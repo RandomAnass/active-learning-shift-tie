@@ -1,0 +1,19 @@
+{
+ "axis": "truthfulness",
+ "split_seed": 0,
+ "rm_split_seed": 11,
+ "n_prompts": 58943,
+ "n_hist_prompts": 17682,
+ "n_rm_train_prompts": 8841,
+ "n_estimate_prompts": 8841,
+ "n_pool_prompts": 29471,
+ "n_test_prompts": 11790,
+ "rows": {
+  "hist": 104626,
+  "pool": 174344,
+  "test": 69602
+ },
+ "n_rows_kept": 348572,
+ "median_norm": 58.66106033325195,
+ "generated": "2026-09-07 21:30 UTC"
+}

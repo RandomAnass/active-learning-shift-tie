@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Preference Learning Under Deployment Shift and Ties</title>
+<meta name="description" content="Project page of the FLLMPT 2026 workshop paper: which preference comparisons to label when sources disagree and raters can tie. Animated figures, results, film.">
+<meta name="author" content="Anass Al ammiri, Sebastian Schmidt, Stephan Günnemann">
+<link rel="canonical" href="https://randomanass.github.io/active-learning-shift-tie/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Active Preference Learning Under Deployment Shift and Ties">
+<meta property="og:description" content="The source mixture of preference labels can change the target of a pooled reward model, and ties change which comparisons are most informative.">
+<meta property="og:url" content="https://randomanass.github.io/active-learning-shift-tie/">
+<meta property="og:image" content="https://randomanass.github.io/active-learning-shift-tie/media/main_film.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="legacy.css">
+<link rel="stylesheet" href="v3.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="math.js"></script>
+<script defer src="figs.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<button type="button" class="theme" id="theme" aria-label="Switch between light and dark theme">Theme</button>
+<main class="wrap">
+
+
+<header class="hero">
+  <p class="venue">NeurIPS 2026 Workshop &middot; FLLMPT</p>
+  <h1>Active Preference Learning Under Deployment Shift and Ties</h1>
+  <p class="authors">Anass Al ammiri, Sebastian Schmidt, Stephan G&uuml;nnemann</p>
+  <p class="affil">Technical University of Munich</p>
+  <nav class="links" aria-label="Resources">
+    <a class="btn" href="https://openreview.net/forum?id=bDw5hHjmtA">Paper</a>
+    <a class="btn" href="https://github.com/RandomAnass/active-learning-shift-tie">Code</a>
+    <a class="btn" href="#film">Film</a>
+    <a class="btn" href="#cite">BibTeX</a>
+  </nav>
+  <p class="lead">Reward models for LLM post-training are fitted to human comparisons. Labels are costly, so which comparisons should be labeled when preference sources disagree and raters can answer &ldquo;tie&rdquo;?</p>
+</header>
+<figure class="anim" id="fig-setting"><div class="anim-stage"><svg role="img" aria-label="A prompt with two answers is rated by two groups: one mostly prefers answer A, the other mostly answer B, and some raters tie. One reward model is fitted to all labels."></svg></div><div class="anim-bar"><button type="button" class="anim-step"><span class="n">1</span>Compare</button><button type="button" class="anim-step"><span class="n">2</span>Rate</button><button type="button" class="anim-step"><span class="n">3</span>Fit</button><button type="button" class="anim-play" aria-label="Pause"></button></div><div class="anim-cap"><p><strong>Compare.</strong> A rater sees one prompt and two responses.</p><p hidden><strong>Rate.</strong> Sources (user groups, task domains, labeling objectives) can disagree, and raters can tie.</p><p hidden><strong>Fit.</strong> One reward model is fitted to all labels. Two decisions remain: which sources receive labels, and which pairs within a source.</p></div><figcaption><b>Figure 1.</b> The setting. Prompt, answers and shares are illustrative.</figcaption></figure>
+
+<section id="sources">
+  <h2><span class="num">1</span>The label mix sets what the model learns</h2>
+  <p>Active learning usually asks which labels reduce uncertainty fastest. With several sources there is an earlier question: what does the fitted model converge to? If sources disagree, a shared model must compromise, and the share of labels from each source sets the compromise. More labels reduce the noise around that compromise; they do not move it.</p>
+<figure class="anim" id="fig-mix"><div class="anim-stage"><svg role="img" aria-label="Learned parameter against the share of labels from source 1. At a 50 percent share it equals the deployment-optimal value 0.8; at 20 percent it is 0.5 however many labels are collected; importance weights move it back to 0.8."></svg></div><div class="anim-bar"><button type="button" class="anim-step"><span class="n">1</span>Matched</button><button type="button" class="anim-step"><span class="n">2</span>Shifted</button><button type="button" class="anim-step"><span class="n">3</span>Weighted</button><button type="button" class="anim-play" aria-label="Pause"></button></div><div class="anim-cap"><p><strong>Matched.</strong> Labels follow the deployment mix: the fit converges to the deployment-optimal value as labels grow.</p><p hidden><strong>Shifted.</strong> With 20% of labels from source 1 the fit converges to 0.5. More labels only narrow the band around the wrong value.</p><p hidden><strong>Weighted.</strong> Importance weights (deployment share / label share) move the fit back to the deployment-optimal value for any label mix that covers both sources.</p></div><figcaption><b>Figure 2.</b> Two-source example of the paper (App.&nbsp;A.3). Bands: &plusmn;2 standard deviations of the fit.</figcaption></figure>
+  <p>The same effect appears with a single shared prediction. Move the slider: the prediction that minimizes the expected loss follows the label mix, not the deployment mix.</p>
+  <figure class="panel" id="fig-shared">
+      <h4>Figure 3. One shared prediction for two disagreeing rater groups (interactive)</h4>
+      <div class="controls">
+        <label for="sh-s">Share of labels from general tasks <output id="sh-o" for="sh-s">80%</output>
+          <input type="range" id="sh-s" min="0" max="100" value="80"></label>
+      </div>
+      <svg class="plot" id="plot-shared" viewBox="0 0 640 220" role="img" aria-label="Expected log loss as a function of the predicted probability; its minimum moves with the labeled mixture."></svg>
+      <p class="small muted" id="sh-read" aria-live="polite"></p>
+      <figcaption>General-task raters prefer the first response with probability 0.8, safety-task raters with 0.2; deployment is 20/80.</figcaption>
+    </figure>
+  <p>For a fit on \(T\) labels with fixed source counts, the excess risk at deployment separates into the two effects:</p>
+  <div class="keyeq">
+      <span class="label">Proposition 1</span>
+      \[ \begin{aligned} \mathbb E\bigl[R_q(\hat\theta_m)-R_q(\theta_q)\bigr] &amp;= \underbrace{\tfrac12\|\theta_m-\theta_q\|_{H_q}^2}_{\text{placement error}} \\ &amp;\quad+\underbrace{\tfrac{1}{2T}\operatorname{tr}\bigl(H_qA_m^{-1}B_mA_m^{-1}\bigr)}_{\text{estimation error}} \end{aligned} \]
+      <p class="read">Placement error persists as \(T\) grows; estimation error falls as \(1/T\). A design that maximizes Fisher information acts only on the second term and can increase the first.</p>
+    </div>
+  <details class="more">
+      <summary>Proof sketch (scalar case)</summary>
+      <div class="math-body">
+        <ol class="steps">
+          <li>Source risks \(R_k(\theta)=\tfrac12H_k(\theta-\theta_k)^2\); one label from source \(k\) has score \(H_k(\theta_k-\theta)+\varepsilon\) with noise variance \(V_k\). <span class="src">Eq. (2).</span></li>
+          <li>With fixed counts \(Tm_k\), the estimating equation is linear: \(\hat\theta_m=\theta_m+\sum\varepsilon/(TA_m)\), so \(\mathbb E\hat\theta_m=\theta_m\) and \(\operatorname{Var}\hat\theta_m=B_m/(TA_m^2)\) with \(B_m=\sum_km_kV_k\).</li>
+          <li>The deployment risk is exactly quadratic, \(R_q(\theta)-R_q(\theta_q)=\tfrac12H_q(\theta-\theta_q)^2\); squared bias plus variance gives the proposition.</li>
+          <li>Two-source instance (\(\theta=(1,0)\), \(H=(4,1)\), \(V=(1,9)\), \(q=(\tfrac12,\tfrac12)\)): \(\theta_m=4m_1/(1+3m_1)\), \(\theta_q=0.8\), and the risk is
+            \[ \frac{4(2m_1-1)^2}{5(1+3m_1)^2}+\frac1T\cdot\frac{5(9-8m_1)}{4(1+3m_1)^2}. \] <span class="src">App. A.3.</span></li>
+        </ol>
+      </div>
+    </details><details class="clip" data-video="deployment_shift_part1"><summary><span class="ct">Animation: deployment shift</span><span class="dur">part 1</span></summary></details>
+</section>
+
+<section id="weights">
+  <h2><span class="num">2</span>Weights restore the target, a square-root rule sets the counts</h2>
+  <p>Weighting each label by its source&rsquo;s deployment share over its label share makes every covering label mix aim at the deployment target. The remaining question is how many labels each source should get.</p>
+  <div class="keyeq">
+      \[ w_k=\frac{q_k}{m_k},\qquad m_k^{\mathrm{IW}\star}=\frac{q_k\sqrt{a_k}}{\sum_j q_j\sqrt{a_j}} \]
+      <p class="read">Here \(a_k=\operatorname{tr}(V_kH_q^{-1})\) is the deployment cost of one label&rsquo;s noise from source \(k\). Weighted, the fit targets \(\theta_q\) for every \(m\) with \(m_k&gt;0\) wherever \(q_k&gt;0\). Noisier sources receive more than their deployment share (a Neyman allocation). At small budgets an unweighted design can still win: below \(T^\star=32.5\) labels in the two-source instance.</p>
+    </div>
+  <p>The explorer shows both regimes. With a small budget the best unweighted mix can have lower risk than the weighted optimum, because it trades some mismatch for less noise; with a larger budget the mismatch dominates.</p>
+  <figure class="panel wide" id="explorer-sources" aria-labelledby="exA-cap">
+      <h4>Figure 4. Deployment risk against the source allocation (interactive)</h4>
+      <div class="explorer">
+        <div class="controls">
+          <label for="a-m">Labels from source 1 <output id="a-m-o" for="a-m">50%</output>
+            <span class="hint">labeled share \(m_1\)</span>
+            <input type="range" id="a-m" min="2" max="98" step="1" value="50"></label>
+          <label for="a-q">Deployment share of source 1 <output id="a-q-o" for="a-q">50%</output>
+            <span class="hint">deployment share \(q_1\)</span>
+            <input type="range" id="a-q" min="5" max="95" step="1" value="50"></label>
+          <label for="a-T">Label budget <output id="a-T-o" for="a-T">100</output>
+            <span class="hint">\(T\), 5 to 10,000 (log scale)</span>
+            <input type="range" id="a-T" min="0" max="1000" step="1" value="0"></label>
+          <div>
+            <span class="lbl" id="a-w-l">Fit</span>
+            <div class="seg" role="group" aria-labelledby="a-w-l">
+              <button type="button" id="a-w0" aria-pressed="true">Unweighted</button>
+              <button type="button" id="a-w1" aria-pressed="false">Exact weights \(q_k/m_k\)</button>
+            </div>
+          </div>
+          <div>
+            <span class="lbl" id="a-p-l">Presets</span>
+            <div class="presets" role="group" aria-labelledby="a-p-l">
+              <button type="button" id="a-match">\(m=q\)</button>
+              <button type="button" id="a-best">Best unweighted</button>
+              <button type="button" id="a-sqrt">Square-root rule</button>
+              <button type="button" id="a-T10">\(T=10\)</button>
+              <button type="button" id="a-T100">\(T=100\)</button>
+              <button type="button" id="a-T10k">\(T=10{,}000\)</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="legend" aria-hidden="true"><span><i class="k-s1"></i>source 1 optimum (1.0)</span><span><i class="k-s2"></i>source 2 optimum (0.0)</span><span><i class="k-dep d"></i>deployment target</span><span><i class="k-fit"></i>fitted parameter</span></div>
+          <svg class="plot" id="plot-aim" viewBox="0 0 640 150" role="img" aria-labelledby="a-aim-desc"><desc id="a-aim-desc">Parameter axis showing the two source optima, the deployment target and the distribution of the fitted parameter.</desc></svg>
+          <div class="legend" aria-hidden="true"><span><i class="k-fit"></i>unweighted: total</span><span><i class="k-fit d"></i>placement error</span><span><i class="k-fit o"></i>estimation error</span><span><i class="k-dep"></i>exact weights: total</span></div>
+          <svg class="plot" id="plot-risk" viewBox="0 0 640 260" role="img" aria-labelledby="a-risk-desc"><desc id="a-risk-desc">Expected deployment excess risk against the share of labels from source 1.</desc></svg>
+          <div class="readout" id="a-read" aria-live="polite"></div>
+        </div>
+      </div>
+      <figcaption id="exA-cap">Two-source instance of App. A.3 (\(\theta=(1,0)\), \(H=(4,1)\), \(V=(1,9)\)), computed with Propositions 1 and 2. Top: fitted parameter over repeated collections. Bottom: deployment excess risk against \(m_1\); circle, best unweighted allocation; diamond, square-root rule; dotted, \(m=q\).</figcaption>
+    </figure>
+  <details class="more">
+      <summary>Proof sketch</summary>
+      <div class="math-body">
+        <ol class="steps">
+          <li>Change of measure: \(\sum_k m_k\tfrac{q_k}{m_k}R_k=R_q\), so the weighted fit is centered on \(\theta_q\) for every \(m\), with expected excess risk \(\frac{1}{2T}\sum_kq_k^2a_k/m_k\). <span class="src">Eq. (7).</span></li>
+          <li>Cauchy&ndash;Schwarz: \(\bigl(\sum_kq_k\sqrt{a_k}\bigr)^2\le\sum_k\frac{q_k^2a_k}{m_k}\sum_km_k\), with equality if and only if \(m_k\propto q_k\sqrt{a_k}\); the minimum risk is \(\frac{1}{2T}\bigl(\sum_kq_k\sqrt{a_k}\bigr)^2\).</li>
+          <li>Two-source instance: \(a=(0.4,3.6)\), hence \(m^{\mathrm{IW}\star}=(\tfrac14,\tfrac34)\) with risk \(4/(5T)\), against \(1/T\) at \(m=q\).</li>
+          <li>Weights cost effective sample size, \(\mathrm{ESS}/T=1/\sum_kq_k^2/m_k\); for 90 labels with weight 0.5 and 10 with weight 5.5, \(\mathrm{ESS}=100^2/325=30.8\).</li>
+        </ol>
+      </div>
+    </details><details class="clip" data-video="deployment_shift_part2"><summary><span class="ct">Animation: weights and the square-root rule</span><span class="dur">part 2</span></summary></details>
+</section>
+
+<section id="ties">
+  <h2><span class="num">3</span>Ties move the most informative comparison</h2>
+  <p>Within a source, margin-based active learning labels pairs with similar predicted rewards. That rule comes from models without ties. In the Rao&ndash;Kupper model a tie parameter \(\nu\) sets how readily raters tie, and it changes where a comparison is most informative.</p>
+<figure class="anim" id="fig-ties"><div class="anim-stage"><svg role="img" aria-label="Fisher information of one comparison against the predicted reward difference, as the tie parameter grows from 1 to 10. The single peak at zero splits into two symmetric peaks once the tie parameter exceeds 3. With a jointly estimated tie parameter the information peaks at zero again."></svg></div><div class="anim-bar"><button type="button" class="anim-step"><span class="n">1</span>Few ties</button><button type="button" class="anim-step"><span class="n">2</span>&nu; = 3</button><button type="button" class="anim-step"><span class="n">3</span>Many ties</button><button type="button" class="anim-step"><span class="n">4</span>Estimated &nu;</button><button type="button" class="anim-play" aria-label="Pause"></button></div><div class="anim-cap"><p><strong>Few ties.</strong> The information peaks at zero margin: similarly scored pairs are the most informative.</p><p hidden><strong>&nu; = 3.</strong> Equally scored responses tie half the time. The peak flattens.</p><p hidden><strong>Many ties.</strong> The peak splits and moves to \(\pm\xi^\star\), where a tie has probability one half.</p><p hidden><strong>Estimated &nu;.</strong> If \(\nu\) is estimated from the same labels, the information peaks at zero margin again.</p></div><figcaption><b>Figure 5.</b> Scalar Fisher information \(\lambda_\nu(\xi)\) of one comparison (Lemma&nbsp;1) and its efficient version for jointly estimated \(\nu\).</figcaption></figure>
+  <div class="keyeq">
+      \[ p_+=\frac{e^\xi}{\nu+e^\xi},\quad p_-=\frac{1}{1+\nu e^\xi},\quad p_0=1-p_+-p_- \]
+      \[ \lambda_\nu(\xi)=\frac{\nu^2e^\xi\,(\nu e^{2\xi}+2e^\xi+\nu)}{(\nu+e^\xi)^2(1+\nu e^\xi)^2} \]
+      <p class="read">Rao&ndash;Kupper with tie parameter \(\nu\ge1\) (\(\nu=1\): Bradley&ndash;Terry). For \(\nu\le3\) the information \(\lambda_\nu\) peaks at \(\xi=0\). For \(\nu&gt;3\), where a zero-margin pair is a tie more than half the time, \(\xi=0\) is a local minimum and the two maxima lie where a tie has probability exactly \(1/2\).</p>
+    </div>
+  <p>The transition sits exactly where a zero-margin pair is tied half of the time. Whether it matters in practice depends on what is known about \(\nu\):</p>
+  <div class="keyeq">
+      \[ \begin{aligned} I_{\xi\mid\kappa}&amp;=\lambda_\nu-\frac{\gamma_\nu^2}{\tau_\nu}\\ &amp;=\frac{4\nu^2}{\nu(\nu^2+3)(e^\xi+e^{-\xi})+2(3\nu^2+1)} \end{aligned} \]
+      <p class="read">The information left for \(\xi\) after estimating \(\kappa=\log\nu\) peaks at \(\xi=0\) for every \(\nu&gt;1\) in the scalar analysis; off-zero maxima need prior information about \(\kappa\) above a critical value \(J_{\mathrm{crit}}(\nu)\).</p>
+    </div>
+  <figure class="panel wide" id="explorer-ties" aria-labelledby="exB-cap">
+      <h4>Figure 6. Rao&ndash;Kupper probabilities and information (interactive)</h4>
+      <div class="explorer">
+        <div class="controls">
+          <label for="b-nu">Tie parameter \(\nu\) <output id="b-nu-o" for="b-nu">2.00</output>
+            <span class="hint">zero-margin tie probability: <span id="b-p0">33%</span></span>
+            <input type="range" id="b-nu" min="100" max="1000" step="1" value="200"></label>
+          <div>
+            <span class="lbl" id="b-mode-l">Tie parameter</span>
+            <div class="seg" role="group" aria-labelledby="b-mode-l">
+              <button type="button" id="b-m0" aria-pressed="true">Known</button>
+              <button type="button" id="b-m1" aria-pressed="false">Estimated from the same labels</button>
+              <button type="button" id="b-m2" aria-pressed="false">Prior information \(J\)</button>
+            </div>
+          </div>
+          <label for="b-J" id="b-J-wrap" hidden>Prior information about \(\kappa=\log\nu\), \(J\) <output id="b-J-o" for="b-J">5.0</output>
+            <span class="hint">per new comparison; off-zero maxima require \(J&gt;J_{\mathrm{crit}}\)</span>
+            <input type="range" id="b-J" min="0" max="400" step="1" value="50"></label>
+          <label for="b-xi">Probe margin \(\xi\) <output id="b-xi-o" for="b-xi">1.00</output>
+            <span class="hint">outcome probabilities at one margin</span>
+            <input type="range" id="b-xi" min="-400" max="400" step="5" value="100"></label>
+          <div>
+            <span class="lbl" id="b-d-l">Fitted \(\nu\) of the tie datasets</span>
+            <div class="chips" id="b-chips" role="group" aria-labelledby="b-d-l"></div>
+          </div>
+        </div>
+        <div>
+          <div class="legend" aria-hidden="true"><span><i class="k-fit"></i>first preferred (p₊)</span><span><i class="k-s2"></i>tie (p₀)</span><span><i class="k-s1"></i>second preferred (p₋)</span></div>
+          <svg class="plot" id="plot-probs" viewBox="0 0 640 170" role="img" aria-labelledby="b-probs-desc"><desc id="b-probs-desc">The three outcome probabilities as functions of the margin.</desc></svg>
+          <div class="legend" aria-hidden="true"><span><i class="k-fit"></i>ν known</span><span><i class="k-s1"></i>ν estimated from the same labels</span><span><i class="k-s2"></i>prior information J</span><span><i class="k-ref"></i>Bradley&ndash;Terry (ν = 1)</span></div>
+          <svg class="plot" id="plot-info" viewBox="0 0 640 250" role="img" aria-labelledby="b-info-desc"><desc id="b-info-desc">Information about the margin as a function of the margin.</desc></svg>
+          <div class="readout" id="b-read" aria-live="polite"></div>
+        </div>
+      </div>
+      <figcaption id="exB-cap">Top: outcome probabilities (Eq. 1). Bottom: information about the margin with \(\nu\) known (Lemma 1), estimated from the same comparisons, or with prior information \(J\) (App. B.6); dots mark the maxima. One comparison with fixed feature geometry; not an accuracy prediction.</figcaption>
+    </figure>
+  <details class="more">
+      <summary>Proof sketch of Lemma 1</summary>
+      <div class="math-body">
+        <ol class="steps">
+          <li>With \(t=e^\xi\), the scores are \(\frac{\nu}{\nu+t}\), \(-\frac{\nu t}{1+\nu t}\) and \(\frac{\nu(1-t^2)}{(\nu+t)(1+\nu t)}\); summing \(p_y\,(\text{score})^2\) gives Eq. (9), even in \(\xi\), with \(\lambda_\nu(0)=2\nu^2/(\nu+1)^3\).</li>
+          <li>\(\dfrac{d\lambda_\nu}{dt}=-\dfrac{\nu^3(t-1)(t+1)\,Q(t)}{(\nu+t)^3(1+\nu t)^3}\) with \(Q(t)=\nu t^2+(3-\nu^2)t+\nu\).</li>
+          <li>\(Q=0\) means \(t^2-(\nu-\tfrac3\nu)t+1=0\): no positive roots for \(\nu&lt;3\) (single maximum at \(t=1\)); reciprocal roots \(t_\nu,1/t_\nu\) for \(\nu&gt;3\), with maxima at \(\xi=\pm\log t_\nu\), \(t_\nu=\tfrac12\bigl[(\nu-\tfrac3\nu)+\sqrt{(\nu-\tfrac3\nu)^2-4}\bigr]\).</li>
+          <li>Gain over zero margin: \(\lambda_\nu(\xi^\star_\nu)/\lambda_\nu(0)=1+\frac{(\nu-3)^2}{8(\nu-1)}\), which is 1.0049 at \(\nu=3.3\), 1.0227 at \(\nu=3.7\), 1.225 at \(\nu=6\) (maxima at \(\pm1.67\)). <span class="src">Eq. (15); App. B.5.</span></li>
+          <li>With \(\nu\) unknown, the Schur complement removes \(\gamma_\nu^2/\tau_\nu\); \(\gamma_\nu=0\) at \(\xi=0\) and the result depends on \(\xi\) only through \(e^\xi+e^{-\xi}\), smallest at zero. <span class="src">App. B.6.</span></li>
+        </ol>
+      </div>
+    </details><details class="clip" data-video="ties_part1"><summary><span class="ct">Animation: the tie model</span><span class="dur">part 1</span></summary></details><details class="clip" data-video="ties_part2"><summary><span class="ct">Animation: the transition at &nu; = 3</span><span class="dur">part 2</span></summary></details><details class="clip" data-video="ties_part3"><summary><span class="ct">Animation: estimating &nu;</span><span class="dur">part 3</span></summary></details>
+</section>
+
+<section id="results">
+  <h2><span class="num">4</span>Experiments</h2>
+  <p>Reward models are ridge-regularized fits on frozen representations of three LLM backbones. Deployment is shifted towards one source, and every method receives the same number of labels.</p>
+  <div class="switch" role="group" aria-label="Backbone">
+    <button type="button" data-enc="qwen" aria-pressed="true"><img src="media/logos/qwen-color.svg" alt="" width="18" height="18">Qwen2.5-7B</button>
+    <button type="button" data-enc="mistral" aria-pressed="false"><img src="media/logos/mistral-color.svg" alt="" width="18" height="18">Mistral-7B</button>
+    <button type="button" data-enc="llama" aria-pressed="false"><img src="media/logos/meta-color.svg" alt="" width="18" height="18">Llama-3-8B</button>
+  </div>
+  <figure class="chart">
+    <svg id="bars-sources" role="img" aria-label="Deployment accuracy in percent of Pool-IW, Opt-IW and count matching on SHP, UltraFeedback and HH-RLHF for the selected backbone."></svg>
+    <figcaption><b>Figure 7.</b> Source allocation under deployment shift: accuracy (%) with 4,000 labels, mean of 20 runs; the axis starts at chance. Pool-IW follows data availability, Opt-IW uses the square-root rule (both importance-weighted), count matching follows the deployment proportions without weights.
+    <span id="enc-note" hidden> Mistral and Llama: computed from the released records of the multi-encoder study; these means are not printed in the paper, and UltraFeedback was not run with Llama.</span></figcaption>
+  </figure>
+  <ul class="points">
+    <li>Optimized allocation with importance weights improves accuracy over weighted pool-proportional sampling on every dataset and backbone shown.</li>
+    <li class="warn">Matching the deployment proportions without weights remains competitive.</li>
+  </ul>
+  <h3>Planned contrasts (Qwen)</h3>
+  <p class="tcap" id="table1-cap"><b>Table 1.</b> Loss: reduction in deployment log loss; Acc.: gain in accuracy points. Positive favors the first method; * significant after Benjamini&ndash;Hochberg correction.</p>
+  <div class="tablewrap">
+  <table id="table1" aria-describedby="table1-cap">
+    <caption class="sr-only">Table 1: primary source-allocation contrasts</caption>
+    <thead>
+      <tr><th rowspan="2" scope="col">Contrast</th><th colspan="2" scope="colgroup">SHP</th><th colspan="2" scope="colgroup">UF</th><th colspan="2" scope="colgroup">HH-RLHF</th></tr>
+      <tr><th scope="col">Loss</th><th scope="col">Acc.</th><th scope="col">Loss</th><th scope="col">Acc.</th><th scope="col">Loss</th><th scope="col">Acc.</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row" class="l">Opt-IW vs. Pool-IW</th>
+        <td data-v="+0.0356*"></td><td data-v="+2.88*"></td><td data-v="+0.0279"></td><td data-v="+2.19*"></td><td data-v="−0.0299"></td><td data-v="+1.28*"></td></tr>
+      <tr class="key"><th scope="row" class="l">Opt-IW vs. count matching</th>
+        <td data-v="−0.0005"></td><td data-v="−0.47*"></td><td data-v="+0.0101"></td><td data-v="−0.03"></td><td data-v="+0.0018"></td><td data-v="−0.05"></td></tr>
+      <tr><th scope="row" class="l">Placement&ndash;variance vs. sandwich</th>
+        <td data-v="+0.0111*"></td><td data-v="+1.60*"></td><td data-v="−0.0041"></td><td data-v="+0.37"></td><td data-v="−0.0141"></td><td data-v="+1.13*"></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <figure class="chart">
+    <svg id="bars-ties" role="img" aria-label="Accuracy difference in points between similarly scored pairs and the alternative, at 2,000 and 10,000 labels. Arena votes: +0.68, +0.31. UF Flan: +0.63, +0.57. UF truthfulness: -0.33, +0.25. UF UltraChat: +0.28, +0.76."></svg>
+    <figcaption><b>Figure 8.</b> Pair selection: accuracy of similarly scored pairs minus the alternative (few ties: a fixed nonzero margin; many ties: the predicted information maximum). * significant.</figcaption>
+  </figure>
+  <ul class="points">
+    <li>With few ties, conventional margin-based selection achieves higher accuracy, as the theory predicts.</li>
+    <li class="warn">With many ties, selecting the predicted information maximum does not consistently improve accuracy: higher scalar Fisher information alone does not identify the best acquisition rule.</li>
+  </ul>
+  <details class="more">
+    <summary>Protocol, methods and further results</summary>
+    <div class="math-body">
+      <ul>
+        <li><b>Budget.</b> 330 validation labels select the ridge penalty; 990 pilot labels in pool proportions estimate \(\theta_k,H_k,V_k\) and stay in the fit; each method acquires 2,680 labels (3,670 in the final fit).</li>
+        <li><b>Methods.</b> Deployment sampling and feasible count matching (unweighted); Pool-IW and Opt-IW (weighted, Proposition 2 with pilot estimates); sandwich A-optimal and placement&ndash;variance (unweighted, Proposition 1).</li>
+        <li><b>Tests.</b> Exact paired sign-flip tests in the source study, paired t-tests in the tie study; Benjamini&ndash;Hochberg correction, in the source study over six planned tests per dataset.</li>
+        <li><b>Weights.</b> Median ESS fractions rise from .062/.044/.278 (Pool-IW) to .659/.631/.980 (Opt-IW) on SHP/UF/HH.</li>
+        <li><b>Calibration.</b> On HH, Opt-IW improves log loss in 17 of 20 seeds but three high-loss seeds reverse the mean; temperature scaling brings every method below \(\ln 2\). Selecting ridge by validation log loss improves both endpoints for Opt-IW over Pool-IW on all three datasets.</li>
+        <li><b>Broader comparison.</b> Unconstrained margin sampling and pool-proportional acquisition lose up to 12 accuracy points on HH harmlessness at full tilt. Across 42 dataset&ndash;target&ndash;shift points, the pooled-target calculation tracks the ordering of known-mixture methods (Spearman +0.75).</li>
+        <li><b>Ties.</b> Adapted truthfulness has \(\hat\nu=3.295\) (95% CI 3.224&ndash;3.368), and its 2,000-label peak gain reverses with last-token pooling. On 154,146 grandmaster chess games (draws as ties), peak selection improves over zero margin at some budgets but not over uniform sampling. Re-estimating \(\nu\) from the selected batch reverses Flan&rsquo;s 2,000-label contrast from +0.63 to &minus;1.81.</li>
+        <li><b>Joint design.</b> On one corpus, joint source&ndash;pair weighting reduces deployment log loss over deployment sampling by .0057 at 2,000 labels and .0011 at 10,000; weighting pairs within fixed deployment quotas performs similarly.</li>
+      </ul>
+    </div>
+  </details><details class="more">
+    <summary>Limitations</summary>
+    <div class="math-body">
+      <ul>
+        <li>\(q\) is supplied, not estimated; within-source laws are assumed stable and deployment support is required.</li>
+        <li>The exact results assume fixed counts, independent draws, no regularization and the local quadratic model; the experiments use pilot-adaptive counts, pilot reuse, finite pools and ridge (paper Table 3).</li>
+        <li>Frozen encoders and one LoRA study do not establish behavior under full finetuning; the joint proposal was evaluated on one corpus.</li>
+        <li>Tie selectors depend on representation and calibration; downstream policy optimization is not evaluated.</li>
+        <li>Specifying \(q\) is a substantive decision, and a poor choice can underrepresent groups.</li>
+      </ul>
+    </div>
+  </details><details class="clip" data-video="results"><summary><span class="ct">Animation: what the experiments found</span><span class="dur">2:55</span></summary></details>
+</section>
+
+<section class="film" id="film">
+  <h2>Film</h2>
+  <video controls playsinline preload="none" poster="media/main_film.jpg" aria-label="Film: Active preference learning under deployment shift and ties">
+    <source src="media/main_film.mp4" type="video/mp4">
+    <track kind="captions" srclang="en" label="English" src="media/main_film.vtt">
+    <track kind="chapters" srclang="en" label="Chapters" src="media/main_film_chapters.vtt">
+  </video>
+  <details class="clip" data-video="preference_labels"><summary><span class="ct">Background: preference labels</span><span class="dur"></span></summary></details><details class="clip" data-video="bradley_terry"><summary><span class="ct">Background: the Bradley&ndash;Terry model</span><span class="dur"></span></summary></details><details class="clip" data-video="fisher_information_part1"><summary><span class="ct">Background: Fisher information</span><span class="dur">part 1</span></summary></details><details class="clip" data-video="fisher_information_part2"><summary><span class="ct">Background: Fisher information</span><span class="dur">part 2</span></summary></details>
+</section>
+
+<section id="paper">
+  <h2>The paper</h2>
+  <details class="more" id="abstract">
+    <summary>Abstract</summary>
+    <div class="math-body">
+      <p>Preference labels are expensive in LLM post-training, motivating active methods that select the most informative comparisons. Many such methods assume a single, well-specified binary preference model. In practice, feedback sources, such as task domains or rater groups, may disagree, their proportions may differ between collection and deployment, and raters may report ties. When one reward model cannot represent all source preferences, changing where labels come from can change the learned reward model, even with unlimited data. We use a local bias&ndash;variance analysis to separate this persistent effect from estimation error. We derive the variance-minimizing source allocation among designs that use exact importance weights to preserve the deployment objective, and extend the approach to jointly select sources and response pairs. For tied feedback, we characterize a transition in the Rao&ndash;Kupper model with a fixed tie parameter: when ties are sufficiently likely, comparisons with equal predicted rewards no longer maximize information about the reward difference. Estimating the tie parameter from the same comparisons can reduce the information available about the reward margin. Across three datasets with source shift, optimized source allocation with importance weighting improves accuracy over pool-proportional allocation with the same weighting, while log-loss results depend on calibration and the choice of regularization. Matching source counts to deployment proportions as closely as possible, without importance weighting, remains competitive. On datasets with ties, selecting comparisons near the predicted information peaks does not reliably outperform uniform sampling. Together, these findings show that active preference collection should account for both where feedback comes from and how preferences are expressed.</p>
+    </div>
+  </details><details class="more">
+    <summary>Relation to prior work</summary>
+    <div class="math-body">
+      <p>Proposition 1 is the exact fixed-count counterpart of a misspecified-model expansion of Bach (2006); Proposition 2 is a source-stratified Neyman allocation (Neyman, 1934). Eq. (9) is a known Rao&ndash;Kupper information weight (van Berkum, 1987), and for Davidson&rsquo;s tie model the analogous transition is known (Akkermans and Muraki, 1997, at \(\nu_D=4\)). The paper adds the Rao&ndash;Kupper transition at \(\nu=3\), the locations of the maxima and the effect of estimating \(\nu\).</p>
+    </div>
+  </details>
+</section>
+
+<section id="cite">
+  <h2>Citation</h2>
+  <div class="bibwrap">
+  <pre class="bib" id="bibtex">@inproceedings{alammiri2026active,
+  title     = {Active Preference Learning Under Deployment Shift and Ties},
+  author    = {Al ammiri, Anass and Schmidt, Sebastian and G{\"u}nnemann, Stephan},
+  booktitle = {NeurIPS 2026 Workshop on Foundations of LLM Post-Training
+               in Changing Environments (FLLMPT)},
+  year      = {2026}
+}</pre>
+  <button type="button" class="copy" id="copy-bib">Copy</button>
+  </div>
+  <p class="small muted" id="copy-msg" aria-live="polite"></p>
+</section>
+
+<footer>Data Analytics and Machine Learning Group, Technical University of Munich.</footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, key = 'apl-theme', saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('theme').onclick = function () {
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+    window.dispatchEvent(new Event('resize'));
+  };
+})();
+</script>
+</body>
+</html>

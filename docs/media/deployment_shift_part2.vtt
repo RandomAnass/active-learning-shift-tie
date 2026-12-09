@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:04.400 --> 00:00:12.600
+Can we buy labels in any mix and still learn the deployment target?
+
+00:00:12.600 --> 00:00:18.100
+Without weights the mix moves the target: at T=10 the best is m_1=0.829.
+
+00:00:19.100 --> 00:00:25.067
+Buy with mix m=(0.8, 0.2), but deploy on q=(0.2, 0.8).
+
+00:00:25.067 --> 00:00:29.733
+Weight every label from source k by w_k=q_k/m_k.
+
+00:00:29.733 --> 00:00:34.500
+Here w=(0.25, 4): common labels count less, rare labels more.
+
+00:00:34.500 --> 00:00:40.367
+Weighted, the bought shares become the deployment shares.
+
+00:00:40.367 --> 00:00:46.267
+With ℓ_k the average loss on source k, the weighted objective is:
+
+00:00:46.267 --> 00:00:51.133
+m_k cancels: it is the deployment objective, whatever m is.
+
+00:00:51.133 --> 00:00:56.600
+We cannot reweight what we never observe: q_k>0 needs m_k>0.
+
+00:00:56.700 --> 00:01:00.967
+The price: a few heavily weighted labels dominate the fit.
+
+00:01:00.967 --> 00:01:05.633
+The effective sample size counts how many equal labels they are worth:
+
+00:01:05.633 --> 00:01:10.300
+Here: 100²/325=30.8.
+
+00:01:10.300 --> 00:01:15.000
+A hundred labels behave like thirty-one.
+
+00:01:15.200 --> 00:01:20.867
+Back to the example's q=(1/2,1/2). With weights, the risk is pure estimation:
+
+00:01:20.867 --> 00:01:26.533
+m_kw_k²: the squared weights behind the ESS; a_k: source k's label noise V_k...
+
+00:01:26.533 --> 00:01:31.800
+...in deployment curvature H_q=5/2; in one dimension the trace is a ratio.
+
+00:01:31.800 --> 00:01:35.867
+With w_k=q_k/m_k: m_kw_k²=q_k²/m_k (the paper's Proposition 2).
+
+00:01:35.867 --> 00:01:40.933
+In the example, source 2 is nine times noisier: a=(0.4, 3.6).
+
+00:01:40.933 --> 00:01:44.600
+Split each term q_k√(a_k) into two factors.
+
+00:01:44.600 --> 00:01:50.267
+Cauchy–Schwarz bounds the sum by a product of two root sums of squares.
+
+00:01:50.267 --> 00:01:55.333
+The shares sum to 1; square both sides: the risk has a floor.
+
+00:01:55.333 --> 00:02:00.567
+Equality when the two factors are proportional, that is, m_k q_k√(a_k):
+
+00:02:00.567 --> 00:02:03.567
+Its name: square-root (Neyman) allocation.
+
+00:02:04.267 --> 00:02:08.933
+In the example, √a is in ratio 1:3, so m^IW★=(1/4,3/4).
+
+00:02:08.933 --> 00:02:13.200
+Noisy sources get more labels than their deployment share.
+
+00:02:13.200 --> 00:02:17.700
+Its risk is 4/(5T), against 1/T at m=q.
+
+00:02:17.800 --> 00:02:24.000
+Two optimal designs, on the share axis m_1; deployment sits at q=1/2.
+
+00:02:24.000 --> 00:02:28.267
+Unweighted: buy the precise source and accept a moved target.
+
+00:02:28.267 --> 00:02:32.533
+Weighted: keep the target and buy the noisy source.
+
+00:02:32.533 --> 00:02:35.200
+Which wins depends on the budget T:
+
+00:02:35.200 --> 00:02:39.867
+White: the best unweighted risk over m_1, from part 1's formula.
+
+00:02:39.867 --> 00:02:44.500
+Teal: the best weighted risk, 4/(5T), so T×risk =0.8.
+
+00:02:44.500 --> 00:02:49.767
+Below 32.5 labels, unweighted wins; above, weighted wins.
+
+00:02:49.767 --> 00:02:54.067
+That threshold belongs to these numbers, not to every problem.
+
+00:02:54.367 --> 00:02:59.267
+Next: which pairs to query, when raters may answer “tie”?

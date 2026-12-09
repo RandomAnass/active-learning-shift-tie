@@ -1,0 +1,43 @@
+{
+ "nus": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  10
+ ],
+ "ds": [
+  20,
+  100,
+  500
+ ],
+ "d_effs": {
+  "20": 15,
+  "100": 60,
+  "500": 200
+ },
+ "cvs": [
+  0.0,
+  0.5,
+  1.0
+ ],
+ "Ts": [
+  500,
+  1000,
+  2000,
+  5000,
+  10000,
+  20000
+ ],
+ "n_seeds": 30,
+ "selectors": [
+  "passive",
+  "margin_twophase",
+  "margin_confidence",
+  "peak_aware",
+  "oracle_fisher"
+ ],
+ "pool_size": 50000,
+ "test_size": 10000
+}

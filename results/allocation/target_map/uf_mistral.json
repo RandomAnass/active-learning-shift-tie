@@ -1,0 +1,103 @@
+{
+ "points": [
+  {
+   "cell": "uf_mistral",
+   "target": "flan_v2_cot",
+   "lam": 0.5,
+   "arm": "pool_prop",
+   "pred_delta": -1.1755238769029286,
+   "obs_delta": -0.8765277568263286
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "flan_v2_cot",
+   "lam": 0.5,
+   "arm": "design",
+   "pred_delta": -2.528879941148743,
+   "obs_delta": -1.6946287989741848
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "flan_v2_cot",
+   "lam": 0.8,
+   "arm": "pool_prop",
+   "pred_delta": -2.3301964862924796,
+   "obs_delta": -1.7575903066199716
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "flan_v2_cot",
+   "lam": 0.8,
+   "arm": "design",
+   "pred_delta": -2.9016842936867016,
+   "obs_delta": -1.9616914599011603
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "flan_v2_cot",
+   "lam": 1.0,
+   "arm": "pool_prop",
+   "pred_delta": -2.737453338863538,
+   "obs_delta": -2.597902542659125
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "flan_v2_cot",
+   "lam": 1.0,
+   "arm": "design",
+   "pred_delta": -1.6590626296142608,
+   "obs_delta": -1.8664487713008104
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "truthful_qa",
+   "lam": 0.5,
+   "arm": "pool_prop",
+   "pred_delta": 1.0470932065107186,
+   "obs_delta": -0.9743140106222903
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "truthful_qa",
+   "lam": 0.5,
+   "arm": "design",
+   "pred_delta": 0.02659212156448376,
+   "obs_delta": -0.25605712645646594
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "truthful_qa",
+   "lam": 0.8,
+   "arm": "pool_prop",
+   "pred_delta": 2.3105179150052613,
+   "obs_delta": -1.3441434003265917
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "truthful_qa",
+   "lam": 0.8,
+   "arm": "design",
+   "pred_delta": 2.084870447637044,
+   "obs_delta": -0.5100285684480177
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "truthful_qa",
+   "lam": 1.0,
+   "arm": "pool_prop",
+   "pred_delta": 4.073587385019717,
+   "obs_delta": -1.5234091148789486
+  },
+  {
+   "cell": "uf_mistral",
+   "target": "truthful_qa",
+   "lam": 1.0,
+   "arm": "design",
+   "pred_delta": 5.387647831800269,
+   "obs_delta": 0.20628443343202463
+  }
+ ],
+ "spearman": 0.7552447552447553,
+ "pearson": 0.6808555496024666,
+ "sign_agreement": 0.5833333333333334
+}

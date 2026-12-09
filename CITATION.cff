@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or these result records, please cite the paper."
+title: "Active Preference Learning Under Deployment Shift and Ties"
+authors:
+  - family-names: "Al ammiri"
+    given-names: "Anass"
+  - family-names: "Schmidt"
+    given-names: "Sebastian"
+  - family-names: "Günnemann"
+    given-names: "Stephan"
+  - name: "Data Analytics and Machine Learning Group, Technical University of Munich"
+license: MIT
+repository-code: "https://github.com/RandomAnass/active-learning-shift-tie"
+preferred-citation:
+  type: conference-paper
+  title: "Active Preference Learning Under Deployment Shift and Ties"
+  authors:
+    - family-names: "Al ammiri"
+      given-names: "Anass"
+    - family-names: "Schmidt"
+      given-names: "Sebastian"
+    - family-names: "Günnemann"
+      given-names: "Stephan"
+  collection-title: "NeurIPS 2026 Workshop on Foundations of LLM Post-Training in Changing Environments (FLLMPT)"
+  year: 2026
+  url: "https://openreview.net/forum?id=bDw5hHjmtA"

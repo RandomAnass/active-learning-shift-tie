@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:04.400 --> 00:00:10.300
+Two rater groups disagree. Does the label mix change what we learn?
+
+00:00:10.300 --> 00:00:16.133
+The model cannot tell the groups apart: it outputs one probability p for both.
+
+00:00:16.133 --> 00:00:20.167
+Buy 80% of the labels from general raters.
+
+00:00:20.167 --> 00:00:27.667
+The best single p is then the average win rate of the mix: 0.68.
+
+00:00:27.667 --> 00:00:33.333
+Deployed on a 20/80 population, the right answer is 0.32.
+
+00:00:33.333 --> 00:00:38.900
+More 80/20 labels: the estimate settles ever closer to 0.68.
+
+00:00:38.900 --> 00:00:41.667
+No number of 80/20 labels moves it to 0.32.
+
+00:00:41.667 --> 00:00:45.333
+The fit with unlimited labels is the target. The label mix moves it.
+
+00:00:45.633 --> 00:00:48.900
+Here every label weighs the same, so label shares alone set p^*.
+
+00:00:48.900 --> 00:00:52.267
+In general, each source is a loss with its own best answer and its own curvature.
+
+00:00:52.267 --> 00:00:57.333
+R_k: the loss of source k. Lowest at θ_k, sharper for larger H_k.
+
+00:00:57.333 --> 00:01:02.000
+Pool labels with shares m_1,m_2: the fit θ_m minimizes m_1R_1+m_2R_2.
+
+00:01:02.000 --> 00:01:10.567
+Change the mix: the pooled curve and its minimum θ_m slide.
+
+00:01:10.567 --> 00:01:15.200
+The grey dot is the plain share-weighted answer, m_1·1+m_2·0=m_1.
+
+00:01:15.200 --> 00:01:19.767
+A source enters with its share of curvature, not its share of labels.
+
+00:01:19.767 --> 00:01:23.433
+Setting the slope of m_1R_1+m_2R_2 to zero gives its minimum:
+
+00:01:23.433 --> 00:01:29.100
+Substituting the example values:
+
+00:01:29.100 --> 00:01:33.967
+A term times 0 vanishes; times 1 changes nothing.
+
+00:01:33.967 --> 00:01:40.833
+With m_2=1-m_1, the bottom is 4m_1+1-m_1=1+3m_1.
+
+00:01:40.833 --> 00:01:46.000
+At the deployment mix q=(1/2,1/2), put m_1=1/2:
+
+00:01:46.000 --> 00:01:50.267
+The target is θ_q=0.8, although the two best answers average to 0.5.
+
+00:01:50.267 --> 00:01:54.333
+What does a moved target cost, compared with label noise?
+
+00:01:54.333 --> 00:02:00.933
+Estimates θ̂_m from T labels scatter around θ_m; deployment wants θ_q.
+
+00:02:00.933 --> 00:02:06.233
+Average squared miss = squared offset of the centre + spread.
+
+00:02:06.233 --> 00:02:10.100
+Deployment judges a fit by its loss there: R_q=q_1R_1+q_2R_2.
+
+00:02:10.100 --> 00:02:14.133
+Its expected excess splits the same way (the paper's Proposition 1):
+
+00:02:14.133 --> 00:02:18.433
+The first term stays as the budget T grows; the second shrinks like 1/T.
+
+00:02:20.333 --> 00:02:24.600
+‖·‖_H_q weighs by deployment curvature: H_q=1/2·4+1/2·1=5/2.
+
+00:02:24.600 --> 00:02:28.667
+A_m: the pooled curvature, the bottom of θ_m: 1+3m_1.
+
+00:02:28.667 --> 00:02:33.100
+Label noise V: how much single labels scatter. B_m pools it.
+
+00:02:33.100 --> 00:02:36.367
+In one dimension the trace is just a product.
+
+00:02:36.367 --> 00:02:40.000
+Substituting: both terms as functions of the label share m_1.
+
+00:02:40.000 --> 00:02:46.633
+Placement (orange), estimation (blue) and their sum, at T=10 labels.
+
+00:02:46.633 --> 00:02:51.300
+Without weights, the best mix moves away from q toward the precise source.
+
+00:02:51.300 --> 00:02:56.533
+A larger budget shrinks the blue term: at T=100 the best mix is 0.538.
+
+00:02:56.533 --> 00:03:00.400
+At m=q the risk is 1/T: no placement error, only estimation.
+
+00:03:00.400 --> 00:03:05.467
+Minimizing only the noise term buys only source 1: blue shrinks, orange grows.
+
+00:03:05.467 --> 00:03:10.467
+Next: can weighting keep the target fixed, whatever mix we buy?

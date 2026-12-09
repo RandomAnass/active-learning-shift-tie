@@ -1,0 +1,38 @@
+{
+ "shp": {
+  "n_pairs": 129166,
+  "n_prompts": 38984,
+  "exact_duplicate_triples": 0,
+  "reversed_order_matches": 10,
+  "prompt_texts_with_multiple_ids": 0,
+  "triples_crossing_blocks_over_seeds": 0,
+  "seconds": 37.2
+ },
+ "uf": {
+  "n_pairs": 295568,
+  "n_prompts": 63239,
+  "exact_duplicate_triples": 16,
+  "reversed_order_matches": 1574,
+  "prompt_texts_with_multiple_ids": 19,
+  "triples_crossing_blocks_over_seeds": 0,
+  "seconds": 64.0
+ },
+ "helpsteer3": {
+  "n_pairs": 23441,
+  "n_prompts": 22732,
+  "exact_duplicate_triples": 0,
+  "reversed_order_matches": 6,
+  "prompt_texts_with_multiple_ids": 8,
+  "triples_crossing_blocks_over_seeds": 0,
+  "seconds": 18.4
+ },
+ "hh": {
+  "n_pairs": 160800,
+  "n_prompts": 61568,
+  "exact_duplicate_triples": 2,
+  "reversed_order_matches": 764,
+  "prompt_texts_with_multiple_ids": 4,
+  "triples_crossing_blocks_over_seeds": 0,
+  "seconds": 19.7
+ }
+}

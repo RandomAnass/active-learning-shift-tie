@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:03.800 --> 00:00:08.967
+Which comparisons should we pay people to label?
+
+00:00:08.967 --> 00:00:13.567
+A language model writes two different answers to the same prompt.
+
+00:00:13.567 --> 00:00:16.833
+Both are fluent. Fluent is not the same as helpful.
+
+00:00:16.833 --> 00:00:22.333
+A person picks the better answer, or says they are about equal: a tie.
+
+00:00:22.333 --> 00:00:25.300
+This rater prefers A.
+
+00:00:25.300 --> 00:00:31.633
+Comparing is easier than scoring: is answer A a 6 or a 7 out of 10?
+
+00:00:31.733 --> 00:00:38.300
+Post-training turns such labels into a better model in four steps.
+
+00:00:38.300 --> 00:00:43.800
+Each label costs a person's time, or a paid call to a judge model.
+
+00:00:43.800 --> 00:00:49.333
+A reward model r gives every answer a number: higher for preferred answers.
+
+00:00:49.333 --> 00:00:53.600
+A tie is likeliest when the two numbers are close.
+
+00:00:53.600 --> 00:00:58.500
+The paper studies reward models; it does not tune the language model.
+
+00:00:58.500 --> 00:01:03.000
+It asks which comparisons to send through the costly arrow.
+
+00:01:03.200 --> 00:01:07.267
+Each dot is one candidate pair: a prompt with two answers.
+
+00:01:07.267 --> 00:01:13.400
+The budget is T labels: only a small share of the pairs can be bought.
+
+00:01:13.400 --> 00:01:16.967
+Passive sampling buys pairs at random.
+
+00:01:16.967 --> 00:01:22.167
+Active learning: those first labels form a pilot that fits a rough model.
+
+00:01:22.167 --> 00:01:27.967
+The model predicts A on one side of its boundary and B on the other.
+
+00:01:27.967 --> 00:01:32.567
+Uncertainty sampling, the usual rule, buys the pairs nearest the boundary.
+
+00:01:32.567 --> 00:01:36.667
+Is that rule enough? Not when the pool mixes sources that disagree.
+
+00:01:36.867 --> 00:01:41.767
+Every label is two choices: which source, and which pair inside it.
+
+00:01:41.767 --> 00:01:45.733
+The sources disagree: each would draw its own boundary.
+
+00:01:45.733 --> 00:01:51.267
+Counting the pool gives its source mix π: 80% general, 20% safety.
+
+00:01:51.267 --> 00:01:56.200
+First complication: deployment q puts 80% on one source (here safety).
+
+00:01:56.200 --> 00:02:01.733
+The pool π is not the deployment q: a shift.
+
+00:02:01.633 --> 00:02:07.167
+One reward model draws one boundary. The mix m decides where it lands.
+
+00:02:07.167 --> 00:02:13.967
+Buy like the pool: it follows general tasks. Buy like q: it moves to safety.
+
+00:02:13.967 --> 00:02:18.233
+More labels do not fix this: the mix sets the target, even with unlimited data.
+
+00:02:18.233 --> 00:02:21.500
+Which m serves q best?
+
+00:02:21.500 --> 00:02:26.567
+In the paper, buying in q's proportions did as well as reweighting.
+
+00:02:26.567 --> 00:02:30.867
+The deployment-shift part shows when reweighting helps, and by how much.
+
+00:02:31.167 --> 00:02:34.533
+The second complication: raters often answer tie.
+
+00:02:34.533 --> 00:02:38.700
+In Arena-55k, 31% of the 55,567 comparisons are ties.
+
+00:02:38.700 --> 00:02:43.767
+Ties move the most informative pair only above half ties at equal reward.
+
+00:02:43.767 --> 00:02:48.433
+Arena is below that line: pairs nearest the boundary still teach most.
+
+00:02:48.433 --> 00:02:52.933
+Above it, picking the predicted best pairs did not reliably beat random picks.
+
+00:02:53.233 --> 00:02:59.133
+Which to buy? The mix follows deployment; the pairs depend on ties.

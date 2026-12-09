@@ -1,0 +1,14 @@
+# Python 3.11, CUDA 12.4
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.9.0
+pandas==3.0.5
+joblib==1.5.3
+datasets==4.8.5
+huggingface-hub==0.29.3
+pyarrow==25.0.1
+# feature extraction and LoRA (GPU)
+torch==2.6.0
+transformers==4.49.0
+peft==0.20.0
+accelerate==1.4.0

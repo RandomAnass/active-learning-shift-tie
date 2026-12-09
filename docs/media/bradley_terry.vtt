@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:03.800 --> 00:00:11.467
+Answer x_a is better than answer x_b. How likely is a rater to prefer x_a?
+
+00:00:11.467 --> 00:00:18.000
+Give each answer a hidden quality score s(x): here 2.5 and 1.7.
+
+00:00:18.000 --> 00:00:25.033
+The gap (the margin) is 0.8: a bigger gap should make x_a likelier to win.
+
+00:00:25.533 --> 00:00:30.767
+Choose weights e^s(x): each answer wins in proportion to its weight.
+
+00:00:30.767 --> 00:00:35.333
+Divide top and bottom by e^s(x_a).
+
+00:00:35.333 --> 00:00:39.300
+e^s(x_a) over itself is 1.
+
+00:00:39.300 --> 00:00:45.567
+Subtract the exponents, then write the exponent as minus the gap.
+
+00:00:45.567 --> 00:00:52.567
+Only the gap is left. Call 1/(1+e^-t) the sigmoid σ(t).
+
+00:00:52.567 --> 00:00:55.133
+So P(x_a wins)=σ(s(x_a)-s(x_b)): the sigmoid of the gap.
+
+00:00:55.133 --> 00:00:59.400
+With the gap 0.8: σ(0.8)=1/(1+e^-0.8)=0.690.
+
+00:00:59.400 --> 00:01:04.300
+So a rater prefers x_a with probability 0.690.
+
+00:01:05.200 --> 00:01:12.967
+As a curve, σ is a soft step; a gap of 0 is a coin flip, σ(0)=1/2.
+
+00:01:12.967 --> 00:01:17.333
+Our gap 0.8 sits at height 0.690.
+
+00:01:17.333 --> 00:01:23.533
+Swap the answers (gap -0.8): the chances add to 1, so σ(-t)=1-σ(t).
+
+00:01:23.533 --> 00:01:27.867
+How steep is the sigmoid? Write σ(t)=(1+e^-t)⁻¹ and differentiate.
+
+00:01:27.867 --> 00:01:32.533
+Chain rule: (u⁻¹)'=-u⁻²u', with u=1+e^-t and u'=-e^-t.
+
+00:01:32.533 --> 00:01:39.000
+The two minus signs cancel; then split the square into two factors.
+
+00:01:39.000 --> 00:01:42.433
+The first factor is σ(t) itself.
+
+00:01:42.433 --> 00:01:49.600
+The second: e^-t=(1+e^-t)-1, so it equals 1-σ(t).
+
+00:01:49.600 --> 00:01:54.333
+So σ'=σ (1-σ): σ times 1-σ.
+
+00:01:54.333 --> 00:01:58.400
+At t=0.8 the slope is 0.690×0.310=0.214.
+
+00:01:58.400 --> 00:02:05.233
+σ(1-σ) is largest where σ=1/2: at t=0 the slope is 1/4.
+
+00:02:06.333 --> 00:02:11.567
+A frozen language model (weights unchanged) turns each answer into φ(x).
+
+00:02:11.567 --> 00:02:17.767
+The score is linear in it: s(x)=θᵀφ(x), with a weight vector θ.
+
+00:02:17.767 --> 00:02:22.733
+Here s(x_a)=2.5 and s(x_b)=1.7: the scores from the start.
+
+00:02:22.733 --> 00:02:26.800
+The gap uses only the difference z=φ(x_a)-φ(x_b).
+
+00:02:26.800 --> 00:02:35.033
+So the gap is θᵀ z; call this margin ξ. Here ξ=0.8, as before.
+
+00:02:35.033 --> 00:02:41.867
+A label y is 1 if the rater prefers x_a (a + label), else 0.
+
+00:02:41.867 --> 00:02:46.833
+p=σ(ξ)=0.690 is the model's predicted chance of a +.
+
+00:02:46.833 --> 00:02:49.600
+Fitting maximizes log p(y). Chain rule: ξ=θᵀ z adds the factor z.
+
+00:02:49.600 --> 00:02:53.967
+With σ'=σ(1-σ), the σ cancels: (1-σ(ξ)) z.
+
+00:02:53.967 --> 00:02:58.433
+For y=0 the same steps give -σ(ξ) z.
+
+00:02:58.433 --> 00:03:04.033
+Both at once: each label's log-loss gradient pulls θ by (y-p) z.
+
+00:03:04.033 --> 00:03:10.267
+A gradient step of size η; fitting adds these pulls over all labels.
+
+00:03:10.267 --> 00:03:19.067
+A + label pulls θ along z by 1-0.690=0.31; a - label pulls back by 0.69.
+
+00:03:19.067 --> 00:03:22.267
+The surprise pulls harder. This slope returns as how much one label teaches.
+
+00:03:22.567 --> 00:03:26.867
+Bradley–Terry in one card. Next: how much does one label teach?

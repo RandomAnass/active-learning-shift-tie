@@ -1,0 +1,1655 @@
+{
+ "split": {
+  "hist": 16639,
+  "pool": 27807,
+  "test": 11121,
+  "kept": 55567,
+  "tie_fraction": 0.30561304371299514
+ },
+ "nu_off": 6.0,
+ "xi_off": 1.6699190305877698,
+ "history": {
+  "davidson": {
+   "nu": 2.2080549630647184,
+   "temperature": 0.2533341256037857,
+   "history_nll_per_pair": 0.9221859458576237,
+   "test": {
+    "outcome_acc": 0.4163294667745706,
+    "decisive_pacc": 0.6083116883116884,
+    "ternary_logloss": 1.2133274920477026
+   },
+   "implied_tie_rate_at_zero": 0.37656928480758933,
+   "xi_star_at_nu": 0.0,
+   "test_abs_margin_quantiles": [
+    0.10488370060920715,
+    0.2775803804397583,
+    0.6385530233383179,
+    1.189069390296936,
+    1.8978009223937988
+   ],
+   "history_tie_rate_smallest_decile": 0.2920673076923077,
+   "history_tie_rate_smallest_decile_n": 1664,
+   "decisive_odds_slope_at_zero": 2.0
+  },
+  "rk": {
+   "nu": 2.271369012706238,
+   "temperature": 0.3018309619192026,
+   "history_nll_per_pair": 0.9424941496634414,
+   "test": {
+    "outcome_acc": 0.4158798669184426,
+    "decisive_pacc": 0.6083116883116884,
+    "ternary_logloss": 1.1590986365884364
+   },
+   "implied_tie_rate_at_zero": 0.38863515787064895,
+   "xi_star_at_nu": 0.0,
+   "test_abs_margin_quantiles": [
+    0.12496320903301239,
+    0.33071815967559814,
+    0.7607945203781128,
+    1.416698694229126,
+    2.2611050605773926
+   ],
+   "history_tie_rate_smallest_decile": 0.2920673076923077,
+   "history_tie_rate_smallest_decile_n": 1664,
+   "decisive_odds_slope_at_zero": 1.388635157870649
+  }
+ },
+ "results": [
+  {
+   "T": 2000,
+   "seed": 0,
+   "nu_pilot": {
+    "davidson": 6.658246634354693,
+    "rk": 7.90871543469644
+   },
+   "temp_pilot": {
+    "davidson": 0.5566909519265478,
+    "rk": 0.6178541004249292
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.407966909450589,
+      "decisive_pacc": 0.5945454545454546,
+      "ternary_logloss": 1.6516068277358151,
+      "nu_fit": 3.2756714838309806,
+      "temp_fit": 0.32176414822746074,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.415789946947217,
+      "decisive_pacc": 0.601038961038961,
+      "ternary_logloss": 2.2272453297814945,
+      "nu_fit": 3.914644951115786,
+      "temp_fit": 0.38732122269963903,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4151605071486377,
+      "decisive_pacc": 0.6123376623376623,
+      "ternary_logloss": 2.0773360927524505,
+      "nu_fit": 4.572215732632643,
+      "temp_fit": 0.4581209151102521,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.40832658933549143,
+      "decisive_pacc": 0.5945454545454546,
+      "ternary_logloss": 1.558390025065192,
+      "nu_fit": 3.8134044736921484,
+      "temp_fit": 0.38391637548487006,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4167790666306987,
+      "decisive_pacc": 0.601038961038961,
+      "ternary_logloss": 2.0042072711536734,
+      "nu_fit": 4.454438645845067,
+      "temp_fit": 0.4475141122684809,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4072475496807841,
+      "decisive_pacc": 0.6094805194805195,
+      "ternary_logloss": 1.8177624258160237,
+      "nu_fit": 4.9350446473413925,
+      "temp_fit": 0.47819948137429447,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.5348661955412444,
+    "rk": 0.5425101615287162
+   },
+   "offband_overlap_frac": 0.25337331334332835
+  },
+  {
+   "T": 2000,
+   "seed": 1,
+   "nu_pilot": {
+    "davidson": 6.1152345691686145,
+    "rk": 7.227287813784221
+   },
+   "temp_pilot": {
+    "davidson": 0.5045506236788578,
+    "rk": 0.564214572854642
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.4182177861703084,
+      "decisive_pacc": 0.6184415584415585,
+      "ternary_logloss": 1.553962168982106,
+      "nu_fit": 3.3650984251774605,
+      "temp_fit": 0.3011453670296446,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.42613074363816206,
+      "decisive_pacc": 0.6196103896103896,
+      "ternary_logloss": 2.125563580444654,
+      "nu_fit": 3.8322578212383696,
+      "temp_fit": 0.38271013293588035,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4082366693642658,
+      "decisive_pacc": 0.6093506493506493,
+      "ternary_logloss": 1.8659918453826094,
+      "nu_fit": 4.533529726374143,
+      "temp_fit": 0.4046466309243496,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4163294667745706,
+      "decisive_pacc": 0.6184415584415585,
+      "ternary_logloss": 1.4718899983702005,
+      "nu_fit": 3.8743887874132583,
+      "temp_fit": 0.3564274840835576,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4266702634655157,
+      "decisive_pacc": 0.6196103896103896,
+      "ternary_logloss": 1.9248692296668466,
+      "nu_fit": 4.358727521346426,
+      "temp_fit": 0.44318680231532853,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4080568294218146,
+      "decisive_pacc": 0.6089610389610389,
+      "ternary_logloss": 1.7822285821868538,
+      "nu_fit": 4.791465967285818,
+      "temp_fit": 0.4595865730171913,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.5618152332019519,
+    "rk": 0.5711120055602478
+   },
+   "offband_overlap_frac": 0.15967016491754124
+  },
+  {
+   "T": 2000,
+   "seed": 2,
+   "nu_pilot": {
+    "davidson": 6.714791089367728,
+    "rk": 8.013504665332267
+   },
+   "temp_pilot": {
+    "davidson": 0.5615387024907994,
+    "rk": 0.6223439488415571
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.41372178760902795,
+      "decisive_pacc": 0.6045454545454545,
+      "ternary_logloss": 1.6768573040306627,
+      "nu_fit": 3.511766120829487,
+      "temp_fit": 0.3414479960494243,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4201061055660462,
+      "decisive_pacc": 0.6062337662337662,
+      "ternary_logloss": 2.1493430222102328,
+      "nu_fit": 3.654787110845283,
+      "temp_fit": 0.377162767173062,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4230734646164913,
+      "decisive_pacc": 0.6218181818181818,
+      "ternary_logloss": 1.8471358732915206,
+      "nu_fit": 4.325385727862834,
+      "temp_fit": 0.405948002866059,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4094056289901987,
+      "decisive_pacc": 0.6045454545454545,
+      "ternary_logloss": 1.586958759048197,
+      "nu_fit": 4.114955968234438,
+      "temp_fit": 0.4052178444229862,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.41839762611275966,
+      "decisive_pacc": 0.6062337662337662,
+      "ternary_logloss": 1.9411073363456524,
+      "nu_fit": 4.189337060257239,
+      "temp_fit": 0.4401518723853993,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.41561010700476575,
+      "decisive_pacc": 0.6183116883116883,
+      "ternary_logloss": 1.7040196334637172,
+      "nu_fit": 4.557731484949146,
+      "temp_fit": 0.44858508088765064,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.5136356754703922,
+    "rk": 0.520702465160473
+   },
+   "offband_overlap_frac": 0.22038980509745126
+  },
+  {
+   "T": 2000,
+   "seed": 3,
+   "nu_pilot": {
+    "davidson": 3.847387633384021,
+    "rk": 4.638433033694522
+   },
+   "temp_pilot": {
+    "davidson": 0.3697664649492548,
+    "rk": 0.4382140483415699
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.42433234421364985,
+      "decisive_pacc": 0.6084415584415584,
+      "ternary_logloss": 1.6687824203646255,
+      "nu_fit": 3.5337563338889355,
+      "temp_fit": 0.3405107214667261,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.41956658573869254,
+      "decisive_pacc": 0.6093506493506493,
+      "ternary_logloss": 2.0630015848394927,
+      "nu_fit": 3.5288504433942296,
+      "temp_fit": 0.31896702942510485,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.41570002697599134,
+      "decisive_pacc": 0.6098701298701299,
+      "ternary_logloss": 1.8053411760408236,
+      "nu_fit": 3.9677850059342212,
+      "temp_fit": 0.38975213106810375,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4200161855948206,
+      "decisive_pacc": 0.6084415584415584,
+      "ternary_logloss": 1.570467049950544,
+      "nu_fit": 4.133888948405323,
+      "temp_fit": 0.40373724520728455,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4173185864580523,
+      "decisive_pacc": 0.6093506493506493,
+      "ternary_logloss": 1.8650884306717022,
+      "nu_fit": 3.9591908703749583,
+      "temp_fit": 0.3701547080341952,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.41938674579624136,
+      "decisive_pacc": 0.6185714285714285,
+      "ternary_logloss": 1.72166396906753,
+      "nu_fit": 4.672573294723562,
+      "temp_fit": 0.4444199624141824,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.6197767744551191,
+    "rk": 0.6409230275197072
+   },
+   "offband_overlap_frac": 0.0
+  },
+  {
+   "T": 2000,
+   "seed": 4,
+   "nu_pilot": {
+    "davidson": 5.5508615880523875,
+    "rk": 6.547364963074196
+   },
+   "temp_pilot": {
+    "davidson": 0.449514687297032,
+    "rk": 0.5080002943349865
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.4032011509756317,
+      "decisive_pacc": 0.5936363636363636,
+      "ternary_logloss": 1.8190850572677817,
+      "nu_fit": 3.942693330829589,
+      "temp_fit": 0.3763656271419563,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4278392230914486,
+      "decisive_pacc": 0.627012987012987,
+      "ternary_logloss": 1.8989051892253395,
+      "nu_fit": 3.486250737872456,
+      "temp_fit": 0.2897728484212858,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4259509036957108,
+      "decisive_pacc": 0.6237662337662337,
+      "ternary_logloss": 1.8234769102373887,
+      "nu_fit": 4.150930617454142,
+      "temp_fit": 0.4014489124111539,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.39960435212660733,
+      "decisive_pacc": 0.5936363636363636,
+      "ternary_logloss": 1.7123625207939934,
+      "nu_fit": 4.650697737602654,
+      "temp_fit": 0.4418251228277077,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.42918802265983275,
+      "decisive_pacc": 0.627012987012987,
+      "ternary_logloss": 1.7196864322003418,
+      "nu_fit": 3.8649906724004395,
+      "temp_fit": 0.3336664141719574,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.41749842640050355,
+      "decisive_pacc": 0.6167532467532467,
+      "ternary_logloss": 1.6522548837784372,
+      "nu_fit": 4.724777035516522,
+      "temp_fit": 0.4220072478798006,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.5917852361638982,
+    "rk": 0.6035796385985595
+   },
+   "offband_overlap_frac": 0.06746626686656672
+  },
+  {
+   "T": 2000,
+   "seed": 5,
+   "nu_pilot": {
+    "davidson": 7.6248547157426305,
+    "rk": 8.75571749442357
+   },
+   "temp_pilot": {
+    "davidson": 0.5842765695417547,
+    "rk": 0.6359475185986272
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.39996403201150976,
+      "decisive_pacc": 0.5824675324675325,
+      "ternary_logloss": 1.8349165922016906,
+      "nu_fit": 3.9729398954151742,
+      "temp_fit": 0.3864427937134977,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4071576297095585,
+      "decisive_pacc": 0.5932467532467532,
+      "ternary_logloss": 2.036482920825465,
+      "nu_fit": 3.568343315735322,
+      "temp_fit": 0.34310344484910993,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.40392051074543656,
+      "decisive_pacc": 0.5948051948051948,
+      "ternary_logloss": 1.8122428850822767,
+      "nu_fit": 3.981446876509586,
+      "temp_fit": 0.3742275187253792,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.3987950723855768,
+      "decisive_pacc": 0.5824675324675325,
+      "ternary_logloss": 1.7240721382969157,
+      "nu_fit": 4.679794994249379,
+      "temp_fit": 0.45288590116785593,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4091358690765219,
+      "decisive_pacc": 0.5932467532467532,
+      "ternary_logloss": 1.8583911490648324,
+      "nu_fit": 4.046578794148763,
+      "temp_fit": 0.39978473155555444,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.40868626922039386,
+      "decisive_pacc": 0.6023376623376623,
+      "ternary_logloss": 1.7809642582164373,
+      "nu_fit": 4.994772848886301,
+      "temp_fit": 0.47465551622108865,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.5276964892138232,
+    "rk": 0.5343055152320288
+   },
+   "offband_overlap_frac": 0.36656671664167917
+  },
+  {
+   "T": 2000,
+   "seed": 6,
+   "nu_pilot": {
+    "davidson": 6.057144325992821,
+    "rk": 7.243087893064586
+   },
+   "temp_pilot": {
+    "davidson": 0.5233719389134739,
+    "rk": 0.5875413722827288
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.4050894703713695,
+      "decisive_pacc": 0.6036363636363636,
+      "ternary_logloss": 1.6735764544555345,
+      "nu_fit": 3.2654994064390044,
+      "temp_fit": 0.30803622219915644,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4210053052783023,
+      "decisive_pacc": 0.6136363636363636,
+      "ternary_logloss": 1.996474856128046,
+      "nu_fit": 3.2413807284896694,
+      "temp_fit": 0.30237009859729647,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4152504271198633,
+      "decisive_pacc": 0.6124675324675325,
+      "ternary_logloss": 1.9376408512049277,
+      "nu_fit": 4.048253158609134,
+      "temp_fit": 0.41651672761194664,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.40293139106195486,
+      "decisive_pacc": 0.6036363636363636,
+      "ternary_logloss": 1.5719777757171118,
+      "nu_fit": 3.762977274105437,
+      "temp_fit": 0.3657684019708229,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.41749842640050355,
+      "decisive_pacc": 0.6136363636363636,
+      "ternary_logloss": 1.8003137363996045,
+      "nu_fit": 3.6162499680801465,
+      "temp_fit": 0.3522546323811522,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.41462098732128405,
+      "decisive_pacc": 0.611038961038961,
+      "ternary_logloss": 1.8322711536732308,
+      "nu_fit": 4.9913306618271855,
+      "temp_fit": 0.4787872153252455,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.5487233754750844,
+    "rk": 0.5576575110266516
+   },
+   "offband_overlap_frac": 0.1454272863568216
+  },
+  {
+   "T": 2000,
+   "seed": 7,
+   "nu_pilot": {
+    "davidson": 3.6643439963813016,
+    "rk": 4.357808258133863
+   },
+   "temp_pilot": {
+    "davidson": 0.33954856327168287,
+    "rk": 0.4036434603662842
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.4161496268321194,
+      "decisive_pacc": 0.601038961038961,
+      "ternary_logloss": 1.549708181593382,
+      "nu_fit": 3.1223808426315656,
+      "temp_fit": 0.2895174687399926,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4346731409045949,
+      "decisive_pacc": 0.6253246753246753,
+      "ternary_logloss": 1.901297025334952,
+      "nu_fit": 3.02896810155456,
+      "temp_fit": 0.27185695333409776,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4065281899109792,
+      "decisive_pacc": 0.6076623376623377,
+      "ternary_logloss": 1.7017545985635285,
+      "nu_fit": 3.4098855967375483,
+      "temp_fit": 0.3516823236393686,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.41273266792554625,
+      "decisive_pacc": 0.601038961038961,
+      "ternary_logloss": 1.4582595708569372,
+      "nu_fit": 3.5630243785613427,
+      "temp_fit": 0.34305715657963504,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4345832209333693,
+      "decisive_pacc": 0.6253246753246753,
+      "ternary_logloss": 1.690849518928154,
+      "nu_fit": 3.341702597901289,
+      "temp_fit": 0.31517606012914035,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4159697868896682,
+      "decisive_pacc": 0.6106493506493507,
+      "ternary_logloss": 1.5602901113321643,
+      "nu_fit": 4.1142519098802275,
+      "temp_fit": 0.3977609713586395,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.6544411232521584,
+    "rk": 0.6794913810294669
+   },
+   "offband_overlap_frac": 0.0
+  },
+  {
+   "T": 2000,
+   "seed": 8,
+   "nu_pilot": {
+    "davidson": 7.140478471823021,
+    "rk": 8.335202431196214
+   },
+   "temp_pilot": {
+    "davidson": 0.5468982059345947,
+    "rk": 0.6021189210705579
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.3974462728171927,
+      "decisive_pacc": 0.5958441558441558,
+      "ternary_logloss": 1.7240633570497257,
+      "nu_fit": 3.645548868845861,
+      "temp_fit": 0.3521152629190494,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.40634834996852803,
+      "decisive_pacc": 0.5994805194805195,
+      "ternary_logloss": 2.154515528055031,
+      "nu_fit": 3.561630377209859,
+      "temp_fit": 0.3518905905315655,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.40293139106195486,
+      "decisive_pacc": 0.5892207792207792,
+      "ternary_logloss": 1.738564884284237,
+      "nu_fit": 3.59973795031791,
+      "temp_fit": 0.34504903413406357,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.39717651290351585,
+      "decisive_pacc": 0.5958441558441558,
+      "ternary_logloss": 1.62719899992132,
+      "nu_fit": 4.271142894997839,
+      "temp_fit": 0.4164283182096314,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4031112310044061,
+      "decisive_pacc": 0.5994805194805195,
+      "ternary_logloss": 1.9396765199285135,
+      "nu_fit": 4.0356086016997885,
+      "temp_fit": 0.40972382736581964,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.39223091448610736,
+      "decisive_pacc": 0.5854545454545454,
+      "ternary_logloss": 1.868561940810179,
+      "nu_fit": 5.492802336838815,
+      "temp_fit": 0.4910373638332279,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.5548590124548376,
+    "rk": 0.5623188648853932
+   },
+   "offband_overlap_frac": 0.260119940029985
+  },
+  {
+   "T": 2000,
+   "seed": 9,
+   "nu_pilot": {
+    "davidson": 7.167900967645146,
+    "rk": 8.377330881620324
+   },
+   "temp_pilot": {
+    "davidson": 0.5664848699550821,
+    "rk": 0.6222211000827533
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.4128225878967719,
+      "decisive_pacc": 0.5998701298701299,
+      "ternary_logloss": 1.6895871268321194,
+      "nu_fit": 3.6099369164468773,
+      "temp_fit": 0.35434448991952433,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4186673860264365,
+      "decisive_pacc": 0.6120779220779221,
+      "ternary_logloss": 2.06161309403381,
+      "nu_fit": 3.607637055132975,
+      "temp_fit": 0.34372480427769453,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.4187573059976621,
+      "decisive_pacc": 0.6145454545454545,
+      "ternary_logloss": 1.9470453913204748,
+      "nu_fit": 4.455695638772106,
+      "temp_fit": 0.43801194179316827,
+      "n_train": 2000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.40985522884632675,
+      "decisive_pacc": 0.5998701298701299,
+      "ternary_logloss": 1.5999836317552378,
+      "nu_fit": 4.254864599833494,
+      "temp_fit": 0.41996360545889305,
+      "n_train": 2000
+     },
+     "zero_band": {
+      "outcome_acc": 0.41543026706231456,
+      "decisive_pacc": 0.6120779220779221,
+      "ternary_logloss": 1.8616166767826634,
+      "nu_fit": 4.093973088789519,
+      "temp_fit": 0.40046161610813624,
+      "n_train": 2000
+     },
+     "off_band": {
+      "outcome_acc": 0.40571891016994877,
+      "decisive_pacc": 0.5963636363636363,
+      "ternary_logloss": 1.7975957647693552,
+      "nu_fit": 5.064654933879615,
+      "temp_fit": 0.48621565703105496,
+      "n_train": 2000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.5349640717377534,
+    "rk": 0.5422456758516329
+   },
+   "offband_overlap_frac": 0.32233883058470764
+  },
+  {
+   "T": 10000,
+   "seed": 0,
+   "nu_pilot": {
+    "davidson": 3.519914130596653,
+    "rk": 4.107420561727322
+   },
+   "temp_pilot": {
+    "davidson": 0.33373212807787284,
+    "rk": 0.3954870467841501
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.4140814674939304,
+      "decisive_pacc": 0.5905194805194806,
+      "ternary_logloss": 1.328788071975317,
+      "nu_fit": 2.2596756032324103,
+      "temp_fit": 0.11561157897524627,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4180379462278572,
+      "decisive_pacc": 0.6066233766233766,
+      "ternary_logloss": 1.5249996838751012,
+      "nu_fit": 2.4108844488901853,
+      "temp_fit": 0.13962511786426945,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4089560291340707,
+      "decisive_pacc": 0.5894805194805195,
+      "ternary_logloss": 1.341507971967449,
+      "nu_fit": 2.193543068063521,
+      "temp_fit": 0.11463731501603229,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4128225878967719,
+      "decisive_pacc": 0.5905194805194806,
+      "ternary_logloss": 1.2255837421882025,
+      "nu_fit": 2.3237190808899877,
+      "temp_fit": 0.12825068834640757,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4176782663429548,
+      "decisive_pacc": 0.6066233766233766,
+      "ternary_logloss": 1.352827877720079,
+      "nu_fit": 2.483607447651189,
+      "temp_fit": 0.15339619580860744,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4114737883283877,
+      "decisive_pacc": 0.5994805194805195,
+      "ternary_logloss": 1.2336010208726733,
+      "nu_fit": 2.2564497536887034,
+      "temp_fit": 0.1305991740988902,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.666891845703125,
+    "rk": 0.6929971313476563
+   },
+   "offband_overlap_frac": 0.802375
+  },
+  {
+   "T": 10000,
+   "seed": 1,
+   "nu_pilot": {
+    "davidson": 3.8328243782858014,
+    "rk": 4.490165831399965
+   },
+   "temp_pilot": {
+    "davidson": 0.36749856047016605,
+    "rk": 0.43182872370602815
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.40967538890387556,
+      "decisive_pacc": 0.5888311688311688,
+      "ternary_logloss": 1.340925775278752,
+      "nu_fit": 2.2312195289948606,
+      "temp_fit": 0.11413548649309382,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.42514162395468036,
+      "decisive_pacc": 0.6190909090909091,
+      "ternary_logloss": 1.5498103953106734,
+      "nu_fit": 2.4376714114656712,
+      "temp_fit": 0.14208413174175455,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.41318226778167433,
+      "decisive_pacc": 0.5993506493506493,
+      "ternary_logloss": 1.3400180577567216,
+      "nu_fit": 2.2124057654347458,
+      "temp_fit": 0.1165480844458702,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4094955489614243,
+      "decisive_pacc": 0.5888311688311688,
+      "ternary_logloss": 1.2300089638971317,
+      "nu_fit": 2.2894484093241183,
+      "temp_fit": 0.12692102058167382,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.424062584299973,
+      "decisive_pacc": 0.6190909090909091,
+      "ternary_logloss": 1.3699597397378833,
+      "nu_fit": 2.5120513772015682,
+      "temp_fit": 0.15611498556642775,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.41471090729250965,
+      "decisive_pacc": 0.5987012987012987,
+      "ternary_logloss": 1.2322346588099091,
+      "nu_fit": 2.3129409798359433,
+      "temp_fit": 0.13017444663103547,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.6562178955078125,
+    "rk": 0.679101806640625
+   },
+   "offband_overlap_frac": 0.812875
+  },
+  {
+   "T": 10000,
+   "seed": 2,
+   "nu_pilot": {
+    "davidson": 3.8871494564974425,
+    "rk": 4.610225136943372
+   },
+   "temp_pilot": {
+    "davidson": 0.38107981781970657,
+    "rk": 0.44898295569284974
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.41156370829961336,
+      "decisive_pacc": 0.5924675324675325,
+      "ternary_logloss": 1.3421818448768097,
+      "nu_fit": 2.2447278033958624,
+      "temp_fit": 0.11481912009582199,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4225339447891377,
+      "decisive_pacc": 0.6083116883116884,
+      "ternary_logloss": 1.5370394762723676,
+      "nu_fit": 2.3877402081557904,
+      "temp_fit": 0.14332665993816843,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4119233881845158,
+      "decisive_pacc": 0.5966233766233766,
+      "ternary_logloss": 1.3538542298916465,
+      "nu_fit": 2.2440751581322833,
+      "temp_fit": 0.12070757920802812,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.40859634924916827,
+      "decisive_pacc": 0.5924675324675325,
+      "ternary_logloss": 1.232118834159473,
+      "nu_fit": 2.305235885352296,
+      "temp_fit": 0.12741749612974246,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.41956658573869254,
+      "decisive_pacc": 0.6083116883116884,
+      "ternary_logloss": 1.364162096905629,
+      "nu_fit": 2.4562149312157047,
+      "temp_fit": 0.15779057474923944,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.41462098732128405,
+      "decisive_pacc": 0.6027272727272728,
+      "ternary_logloss": 1.2307609899064833,
+      "nu_fit": 2.3096326527618767,
+      "temp_fit": 0.13242389095871054,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.628735107421875,
+    "rk": 0.649810791015625
+   },
+   "offband_overlap_frac": 0.81075
+  },
+  {
+   "T": 10000,
+   "seed": 3,
+   "nu_pilot": {
+    "davidson": 3.2860123797034073,
+    "rk": 3.8132852869372225
+   },
+   "temp_pilot": {
+    "davidson": 0.31993668802317754,
+    "rk": 0.38117024593932586
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.4027515511195036,
+      "decisive_pacc": 0.5866233766233766,
+      "ternary_logloss": 1.3250620131676558,
+      "nu_fit": 2.2221258628945293,
+      "temp_fit": 0.11121705128821023,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.42729970326409494,
+      "decisive_pacc": 0.6181818181818182,
+      "ternary_logloss": 1.5180956917093786,
+      "nu_fit": 2.364786907118831,
+      "temp_fit": 0.13487963654306623,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.416239546803345,
+      "decisive_pacc": 0.5976623376623377,
+      "ternary_logloss": 1.3232019693878698,
+      "nu_fit": 2.2016698024116987,
+      "temp_fit": 0.11243457391641332,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.40104307166621705,
+      "decisive_pacc": 0.5866233766233766,
+      "ternary_logloss": 1.2210890608140006,
+      "nu_fit": 2.2818226136167366,
+      "temp_fit": 0.12330993274822667,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4257710637532596,
+      "decisive_pacc": 0.6181818181818182,
+      "ternary_logloss": 1.3445041335086774,
+      "nu_fit": 2.4312357333841206,
+      "temp_fit": 0.14793730368803185,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4143512274076072,
+      "decisive_pacc": 0.6025974025974026,
+      "ternary_logloss": 1.2198145505968438,
+      "nu_fit": 2.263787996708224,
+      "temp_fit": 0.12645574080544045,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.6878547973632813,
+    "rk": 0.7178831787109375
+   },
+   "offband_overlap_frac": 0.79075
+  },
+  {
+   "T": 10000,
+   "seed": 4,
+   "nu_pilot": {
+    "davidson": 3.5431681944512197,
+    "rk": 4.1224000158472665
+   },
+   "temp_pilot": {
+    "davidson": 0.3364244208838497,
+    "rk": 0.39720623027559054
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.41174354824206455,
+      "decisive_pacc": 0.5966233766233766,
+      "ternary_logloss": 1.3179309379495998,
+      "nu_fit": 2.2213385899717593,
+      "temp_fit": 0.11174025154943357,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.42640050355183884,
+      "decisive_pacc": 0.6149350649350649,
+      "ternary_logloss": 1.5413886523806313,
+      "nu_fit": 2.399365712950977,
+      "temp_fit": 0.13822740617800347,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.408416509306717,
+      "decisive_pacc": 0.5862337662337662,
+      "ternary_logloss": 1.3328895291003506,
+      "nu_fit": 2.2404470730850283,
+      "temp_fit": 0.11477517578425919,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4099451488175524,
+      "decisive_pacc": 0.5966233766233766,
+      "ternary_logloss": 1.2132373086390613,
+      "nu_fit": 2.278738794792086,
+      "temp_fit": 0.12336812652469516,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4279291430626742,
+      "decisive_pacc": 0.6149350649350649,
+      "ternary_logloss": 1.3652434196846057,
+      "nu_fit": 2.4720593602581475,
+      "temp_fit": 0.1517394615767047,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4124629080118694,
+      "decisive_pacc": 0.5975324675324676,
+      "ternary_logloss": 1.246135899986512,
+      "nu_fit": 2.3115977044112226,
+      "temp_fit": 0.1341958201683081,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.666263916015625,
+    "rk": 0.6923992309570313
+   },
+   "offband_overlap_frac": 0.801875
+  },
+  {
+   "T": 10000,
+   "seed": 5,
+   "nu_pilot": {
+    "davidson": 3.722666598214747,
+    "rk": 4.37421764057152
+   },
+   "temp_pilot": {
+    "davidson": 0.3628493810957332,
+    "rk": 0.42847751705005754
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.40544915025627193,
+      "decisive_pacc": 0.5850649350649351,
+      "ternary_logloss": 1.3386763709985612,
+      "nu_fit": 2.228236793841055,
+      "temp_fit": 0.11310330224033124,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.41641938674579626,
+      "decisive_pacc": 0.6061038961038961,
+      "ternary_logloss": 1.5349974850508048,
+      "nu_fit": 2.4003454175831402,
+      "temp_fit": 0.13605632006315288,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4110241884722597,
+      "decisive_pacc": 0.6028571428571429,
+      "ternary_logloss": 1.3580697554176782,
+      "nu_fit": 2.2271695440527517,
+      "temp_fit": 0.12054866362123348,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.40302131103318045,
+      "decisive_pacc": 0.5850649350649351,
+      "ternary_logloss": 1.2282727357027245,
+      "nu_fit": 2.286078748009686,
+      "temp_fit": 0.12514950644067652,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4200161855948206,
+      "decisive_pacc": 0.6061038961038961,
+      "ternary_logloss": 1.362304775312472,
+      "nu_fit": 2.4685900348562777,
+      "temp_fit": 0.14956050242324487,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.41273266792554625,
+      "decisive_pacc": 0.5993506493506493,
+      "ternary_logloss": 1.252710946632497,
+      "nu_fit": 2.3228459296521082,
+      "temp_fit": 0.13813331007539648,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.6575225830078125,
+    "rk": 0.6814554443359375
+   },
+   "offband_overlap_frac": 0.808375
+  },
+  {
+   "T": 10000,
+   "seed": 6,
+   "nu_pilot": {
+    "davidson": 4.013856120956753,
+    "rk": 4.743834081656065
+   },
+   "temp_pilot": {
+    "davidson": 0.379562471632419,
+    "rk": 0.44496759072435105
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.40859634924916827,
+      "decisive_pacc": 0.5918181818181818,
+      "ternary_logloss": 1.3444528510250877,
+      "nu_fit": 2.285235047818735,
+      "temp_fit": 0.1147743948007973,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4148008272637353,
+      "decisive_pacc": 0.6045454545454545,
+      "ternary_logloss": 1.5116878400098912,
+      "nu_fit": 2.4032748624540696,
+      "temp_fit": 0.13427685651511995,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.40544915025627193,
+      "decisive_pacc": 0.5894805194805195,
+      "ternary_logloss": 1.3737955641354194,
+      "nu_fit": 2.2468314028256593,
+      "temp_fit": 0.11758916931385889,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.40733746965200973,
+      "decisive_pacc": 0.5918181818181818,
+      "ternary_logloss": 1.2342453887914755,
+      "nu_fit": 2.3503954062221823,
+      "temp_fit": 0.1271868705427744,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4142613074363816,
+      "decisive_pacc": 0.6045454545454545,
+      "ternary_logloss": 1.3464138791475586,
+      "nu_fit": 2.4714679127236154,
+      "temp_fit": 0.1475202631774979,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.40113299163744265,
+      "decisive_pacc": 0.5966233766233766,
+      "ternary_logloss": 1.2479097997313642,
+      "nu_fit": 2.3216893780367527,
+      "temp_fit": 0.13182157066920183,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.6415628662109375,
+    "rk": 0.6626193237304687
+   },
+   "offband_overlap_frac": 0.81225
+  },
+  {
+   "T": 10000,
+   "seed": 7,
+   "nu_pilot": {
+    "davidson": 3.6760855480787873,
+    "rk": 4.32343969101562
+   },
+   "temp_pilot": {
+    "davidson": 0.36342890014368356,
+    "rk": 0.42983596731490337
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.407966909450589,
+      "decisive_pacc": 0.5976623376623377,
+      "ternary_logloss": 1.3188491929682582,
+      "nu_fit": 2.2053669198659733,
+      "temp_fit": 0.11357843862888486,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.43197554176782665,
+      "decisive_pacc": 0.6189610389610389,
+      "ternary_logloss": 1.55880449993256,
+      "nu_fit": 2.395622826638603,
+      "temp_fit": 0.1419178298757529,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4124629080118694,
+      "decisive_pacc": 0.5918181818181818,
+      "ternary_logloss": 1.3294623839470372,
+      "nu_fit": 2.253769314792911,
+      "temp_fit": 0.11624395517857132,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4091358690765219,
+      "decisive_pacc": 0.5976623376623377,
+      "ternary_logloss": 1.2161730551996224,
+      "nu_fit": 2.2612223132119462,
+      "temp_fit": 0.12596466752137211,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.42918802265983275,
+      "decisive_pacc": 0.6189610389610389,
+      "ternary_logloss": 1.3735250139094954,
+      "nu_fit": 2.4678264546973634,
+      "temp_fit": 0.15599294806648645,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.412103228126967,
+      "decisive_pacc": 0.601038961038961,
+      "ternary_logloss": 1.21465056256182,
+      "nu_fit": 2.308102706963252,
+      "temp_fit": 0.12801906932923374,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.6532884521484374,
+    "rk": 0.677155029296875
+   },
+   "offband_overlap_frac": 0.803875
+  },
+  {
+   "T": 10000,
+   "seed": 8,
+   "nu_pilot": {
+    "davidson": 3.7612681599942763,
+    "rk": 4.362057671067014
+   },
+   "temp_pilot": {
+    "davidson": 0.3376163493136787,
+    "rk": 0.3959128514837293
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.41552018703354016,
+      "decisive_pacc": 0.6028571428571429,
+      "ternary_logloss": 1.2977044766095676,
+      "nu_fit": 2.2264867275354012,
+      "temp_fit": 0.11211851043160072,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4211851452207535,
+      "decisive_pacc": 0.611038961038961,
+      "ternary_logloss": 1.5328300976193687,
+      "nu_fit": 2.426166150496421,
+      "temp_fit": 0.1381522706749491,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4094056289901987,
+      "decisive_pacc": 0.5905194805194806,
+      "ternary_logloss": 1.320874675445104,
+      "nu_fit": 2.1991228852673896,
+      "temp_fit": 0.11147785513226877,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4130923478104487,
+      "decisive_pacc": 0.6028571428571429,
+      "ternary_logloss": 1.2009499728835087,
+      "nu_fit": 2.285081688389065,
+      "temp_fit": 0.1242017644483405,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.42037586547972305,
+      "decisive_pacc": 0.611038961038961,
+      "ternary_logloss": 1.3625340536766029,
+      "nu_fit": 2.500440790799505,
+      "temp_fit": 0.15196558607296368,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.4091358690765219,
+      "decisive_pacc": 0.5897402597402598,
+      "ternary_logloss": 1.2425172358319845,
+      "nu_fit": 2.2726342190944635,
+      "temp_fit": 0.1325203862963864,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.676349365234375,
+    "rk": 0.7004479370117187
+   },
+   "offband_overlap_frac": 0.81225
+  },
+  {
+   "T": 10000,
+   "seed": 9,
+   "nu_pilot": {
+    "davidson": 3.7067828902694977,
+    "rk": 4.358305203267428
+   },
+   "temp_pilot": {
+    "davidson": 0.3654040746696461,
+    "rk": 0.431739635407006
+   },
+   "arms": {
+    "davidson": {
+     "uniform": {
+      "outcome_acc": 0.4035608308605341,
+      "decisive_pacc": 0.5892207792207792,
+      "ternary_logloss": 1.3200737378889038,
+      "nu_fit": 2.2341614430996595,
+      "temp_fit": 0.11464387746598823,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.4167790666306987,
+      "decisive_pacc": 0.6048051948051948,
+      "ternary_logloss": 1.5393684386520996,
+      "nu_fit": 2.4056933717686926,
+      "temp_fit": 0.14097109822761186,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.40931570901897313,
+      "decisive_pacc": 0.6006493506493507,
+      "ternary_logloss": 1.3229271163508227,
+      "nu_fit": 2.2034407294348672,
+      "temp_fit": 0.11290600253050326,
+      "n_train": 10000
+     }
+    },
+    "rk": {
+     "uniform": {
+      "outcome_acc": 0.4032011509756317,
+      "decisive_pacc": 0.5892207792207792,
+      "ternary_logloss": 1.2196444578387735,
+      "nu_fit": 2.2927525110658973,
+      "temp_fit": 0.12723060780494297,
+      "n_train": 10000
+     },
+     "zero_band": {
+      "outcome_acc": 0.41363186763780235,
+      "decisive_pacc": 0.6048051948051948,
+      "ternary_logloss": 1.3647034607948925,
+      "nu_fit": 2.47551466791964,
+      "temp_fit": 0.15478516416913857,
+      "n_train": 10000
+     },
+     "off_band": {
+      "outcome_acc": 0.41066450858735726,
+      "decisive_pacc": 0.5959740259740259,
+      "ternary_logloss": 1.2341082257103677,
+      "nu_fit": 2.3034863317305545,
+      "temp_fit": 0.1272825274208348,
+      "n_train": 10000
+     }
+    }
+   },
+   "pilot_nll": {
+    "davidson": 0.6571932373046875,
+    "rk": 0.681202392578125
+   },
+   "offband_overlap_frac": 0.80575
+  }
+ ],
+ "contrasts": {
+  "davidson": {
+   "T2000:zero_band-vs-off_band": {
+    "mean_pp": 0.6177502023199366,
+    "p": 0.07010647735905429,
+    "n": 10,
+    "family": "primary"
+   },
+   "T2000:zero_band-vs-uniform": {
+    "mean_pp": 0.9837244852081651,
+    "p": 0.003918398917190838,
+    "n": 10,
+    "family": "secondary"
+   },
+   "T2000:zero_band-vs-off_band:logloss": {
+    "mean": -0.20579116227182803,
+    "p": 0.00022881305136365922
+   },
+   "T2000:zero_band-vs-uniform:logloss": {
+    "mean": -0.3772296640365075,
+    "p": 2.8002863922958343e-05
+   },
+   "T10000:zero_band-vs-off_band": {
+    "mean_pp": 1.1419836345652374,
+    "p": 1.690916648726881e-05,
+    "n": 10,
+    "family": "primary"
+   },
+   "T10000:zero_band-vs-uniform": {
+    "mean_pp": 1.2966459850732854,
+    "p": 0.0002671175252114772,
+    "n": 10,
+    "family": "secondary"
+   },
+   "T10000:zero_band-vs-off_band:logloss": {
+    "mean": -0.19524210074127776,
+    "p": 2.141253066513216e-09
+   },
+   "T10000:zero_band-vs-uniform:logloss": {
+    "mean": -0.20743769880743637,
+    "p": 2.899183141510902e-10
+   },
+   "nu_pilot_range": [
+    3.2860123797034073,
+    7.6248547157426305
+   ],
+   "nu_pilot_by_T": {
+    "2000": [
+     6.658246634354693,
+     6.1152345691686145,
+     6.714791089367728,
+     3.847387633384021,
+     5.5508615880523875,
+     7.6248547157426305,
+     6.057144325992821,
+     3.6643439963813016,
+     7.140478471823021,
+     7.167900967645146
+    ],
+    "10000": [
+     3.519914130596653,
+     3.8328243782858014,
+     3.8871494564974425,
+     3.2860123797034073,
+     3.5431681944512197,
+     3.722666598214747,
+     4.013856120956753,
+     3.6760855480787873,
+     3.7612681599942763,
+     3.7067828902694977
+    ]
+   }
+  },
+  "rk": {
+   "T2000:zero_band-vs-off_band": {
+    "mean_pp": 0.8308605341246296,
+    "p": 0.0052195480824714785,
+    "n": 10,
+    "family": "primary"
+   },
+   "T2000:zero_band-vs-uniform": {
+    "mean_pp": 1.1293948385936523,
+    "p": 0.003263743976893433,
+    "n": 10,
+    "family": "secondary"
+   },
+   "T2000:zero_band-vs-off_band:logloss": {
+    "mean": -0.10881935780280556,
+    "p": 0.0013648709232499082
+   },
+   "T2000:zero_band-vs-uniform:logloss": {
+    "mean": -0.2724245831366334,
+    "p": 0.00012927113778715224
+   },
+   "T10000:zero_band-vs-off_band": {
+    "mean_pp": 0.9909180829062152,
+    "p": 7.814581677637661e-05,
+    "n": 10,
+    "family": "primary"
+   },
+   "T10000:zero_band-vs-uniform": {
+    "mean_pp": 1.347900368671882,
+    "p": 9.878299522225406e-05,
+    "n": 10,
+    "family": "secondary"
+   },
+   "T10000:zero_band-vs-off_band:logloss": {
+    "mean": -0.12517345597574409,
+    "p": 1.7931349600427104e-09
+   },
+   "T10000:zero_band-vs-uniform:logloss": {
+    "mean": -0.1384854930283922,
+    "p": 4.815955008137607e-10
+   },
+   "nu_pilot_range": [
+    3.8132852869372225,
+    8.75571749442357
+   ],
+   "nu_pilot_by_T": {
+    "2000": [
+     7.90871543469644,
+     7.227287813784221,
+     8.013504665332267,
+     4.638433033694522,
+     6.547364963074196,
+     8.75571749442357,
+     7.243087893064586,
+     4.357808258133863,
+     8.335202431196214,
+     8.377330881620324
+    ],
+    "10000": [
+     4.107420561727322,
+     4.490165831399965,
+     4.610225136943372,
+     3.8132852869372225,
+     4.1224000158472665,
+     4.37421764057152,
+     4.743834081656065,
+     4.32343969101562,
+     4.362057671067014,
+     4.358305203267428
+    ]
+   }
+  }
+ },
+ "bh_primary": {
+  "davidson": [
+   {
+    "name": "T10000:zero_band-off_band",
+    "mean_pp": 1.1419836345652374,
+    "p": 1.690916648726881e-05,
+    "bh_sig": true
+   },
+   {
+    "name": "T2000:zero_band-off_band",
+    "mean_pp": 0.6177502023199366,
+    "p": 0.07010647735905429,
+    "bh_sig": false
+   }
+  ],
+  "rk": [
+   {
+    "name": "T10000:zero_band-off_band",
+    "mean_pp": 0.9909180829062152,
+    "p": 7.814581677637661e-05,
+    "bh_sig": true
+   },
+   {
+    "name": "T2000:zero_band-off_band",
+    "mean_pp": 0.8308605341246296,
+    "p": 0.0052195480824714785,
+    "bh_sig": true
+   }
+  ]
+ }
+}

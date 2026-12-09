@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:04.400 --> 00:00:10.067
+With ties allowed, which margin teaches the most?
+
+00:00:10.067 --> 00:00:14.733
+Write t=e^ξ, so zero margin means t=1.
+
+00:00:14.733 --> 00:00:19.767
+log p_+=ξ-log(ν+t), and t=e^ξ grows at rate t:
+
+00:00:19.767 --> 00:00:24.800
+so a + label pushes ξ by ν/(ν+t).
+
+00:00:24.800 --> 00:00:29.833
+log p_-=-log(1+ν t): a - label pushes by -ν t/(1+ν t).
+
+00:00:29.833 --> 00:00:35.967
+p_0=(ν²-1) p_+ p_-, so the push of a tie is the sum of the other two.
+
+00:00:35.967 --> 00:00:42.833
+Over one denominator: ν(1-t²)/((ν+t)(1+ν t)).
+
+00:00:42.833 --> 00:00:52.300
+At ν=3, ξ=1: + pushes up 0.52, - down 0.89, a tie down 0.37.
+
+00:00:52.300 --> 00:00:57.233
+A tie at a positive margin pulls ξ back toward 0.
+
+00:00:57.233 --> 00:01:03.633
+At zero margin a tie does not push: it says nothing about A versus B.
+
+00:01:03.633 --> 00:01:09.200
+Call the three pushes s_+, s_-, s_0.
+
+00:01:09.300 --> 00:01:12.667
+Fisher information is the average squared push:
+
+00:01:12.667 --> 00:01:18.833
+Each term is a probability times a squared push.
+
+00:01:18.833 --> 00:01:24.033
+Over the common denominator (ν+t)³(1+ν t)³, with ν²t taken out:
+
+00:01:24.933 --> 00:01:29.300
+The bracket factors into three pieces:
+
+00:01:29.300 --> 00:01:37.167
+Multiplied out, both sides give the same polynomial.
+
+00:01:37.167 --> 00:01:45.933
+One (ν+t) and one (1+ν t) cancel against the denominator.
+
+00:01:45.933 --> 00:01:49.967
+The information with ties, for any ν.
+
+00:01:49.967 --> 00:01:54.933
+No ties, ν=1: the last bracket becomes (t+1)².
+
+00:01:54.933 --> 00:01:58.033
+Two factors cancel: λ_1=t/(1+t)².
+
+00:01:58.033 --> 00:02:03.367
+With σ=t/(1+t) and 1-σ=1/(1+t): σ(1-σ), as for Bradley–Terry.
+
+00:02:03.367 --> 00:02:07.433
+At zero margin, t=1: λ_ν(0)=2ν²/(ν+1)³.
+
+00:02:07.433 --> 00:02:11.933
+Swapping t and 1/t swaps p_+ and p_-: λ_ν is the same at ξ and -ξ.
+
+00:02:13.433 --> 00:02:17.767
+Where is λ_ν largest? Its slope, differentiated and factored:
+
+00:02:17.767 --> 00:02:20.733
+with Q(t)=ν t²+(3-ν²)t+ν.
+
+00:02:20.733 --> 00:02:27.567
+ν³, t+1 and the denominator are positive: the sign is that of -(t-1) Q(t).
+
+00:02:27.567 --> 00:02:32.533
+Q=0 means t²-(ν-3/ν) t+1=0; its two roots multiply to 1.
+
+00:02:32.533 --> 00:02:41.667
+Real roots need ν-3/ν≥ 2. It climbs from -2 at ν=1 to 2 at ν=3.
+
+00:02:41.667 --> 00:02:51.367
+For ν≤3, Q≥0: the slope goes + then -. One peak, at t=1, that is ξ=0.
+
+00:02:51.367 --> 00:02:59.167
+For ν>3, roots 1/t_ν and t_ν: + - + -. Zero becomes a dip between two peaks.
+
+00:02:59.167 --> 00:03:03.733
+The larger root, and the peaks at ξ=±log t_ν.
+
+00:03:05.033 --> 00:03:12.933
+λ_ν(ξ) as ν grows. At ν=1 it is σ(1-σ): peak 0.25 at ξ=0.
+
+00:03:12.933 --> 00:03:20.133
+Up to ν=3 the peak stays at zero; at ν=3 the top is flat.
+
+00:03:20.133 --> 00:03:26.733
+Past 3 it splits: at ν=4 the peaks are at ξ=±1.07.
+
+00:03:26.733 --> 00:03:35.567
+At ν=6: ±1.67, with λ=0.257 against 0.210 at zero, a ratio of 1.225.
+
+00:03:35.567 --> 00:03:42.200
+At ν=10: ±2.26, and the ratio is 1.68.
+
+00:03:42.200 --> 00:03:45.867
+At every split peak a tie has probability exactly 1/2.
+
+00:03:45.867 --> 00:03:49.933
+ν=3 is where a zero-margin pair is a tie half the time.
+
+00:03:49.933 --> 00:03:54.600
+Above it, the best question is one where tie and not-tie are equally likely.
+
+00:03:55.100 --> 00:04:00.000
+This holds with ν known. Next: ν estimated from the same labels.

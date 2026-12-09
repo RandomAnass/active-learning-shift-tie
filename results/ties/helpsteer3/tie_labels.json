@@ -1,0 +1,84 @@
+{
+ "n_total": 40476,
+ "pref_hist": {
+  "-3": 3963,
+  "-2": 8828,
+  "-1": 6251,
+  "0": 2257,
+  "1": 6721,
+  "2": 8426,
+  "3": 4030
+ },
+ "tie_fraction": 0.055761438877359425,
+ "n_ties": 2257,
+ "nu_lower_marginal": 1.118108794055313,
+ "per_domain": {
+  "code": {
+   "n": 8857,
+   "n_ties": 120,
+   "tie_fraction": 0.013548605622671333,
+   "nu_lower": 1.0274693830834383
+  },
+  "general": {
+   "n": 18638,
+   "n_ties": 345,
+   "tie_fraction": 0.018510569803627,
+   "nu_lower": 1.0377193461979992
+  },
+  "multilingual": {
+   "n": 8063,
+   "n_ties": 1694,
+   "tie_fraction": 0.2100954979536153,
+   "nu_lower": 1.531951640759931
+  },
+  "stem": {
+   "n": 4918,
+   "n_ties": 98,
+   "tie_fraction": 0.019926799511996746,
+   "nu_lower": 1.0406639004149376
+  }
+ },
+ "individual_score_hist": {
+  "-3": 14405,
+  "-2": 21183,
+  "-1": 23966,
+  "1": 25090,
+  "2": 20315,
+  "3": 14665
+ },
+ "individual_scale_has_zero": false,
+ "aggregation": {
+  "unanimous": {
+   "n_ties": 0,
+   "n": 37708,
+   "tie_rate": 0.0
+  },
+  "split_sign": {
+   "n_ties": 2257,
+   "n": 2257,
+   "tie_rate": 1.0
+  },
+  "lt2_annotators": {
+   "n_ties": 0,
+   "n": 511,
+   "tie_rate": 0.0
+  }
+ },
+ "loo": {
+  "0.0": {
+   "n": 4354,
+   "tie_rate": 0.0
+  },
+  "0.5": {
+   "n": 4354,
+   "tie_rate": 0.0
+  },
+  "1.0": {
+   "n": 33931,
+   "tie_rate": 0.0
+  }
+ },
+ "tie_is_deterministic_disagreement_flag": true,
+ "verdict": "HelpSteer3's released tie is a deterministic annotator-disagreement flag (tie iff the panel splits in sign; no annotator can express a tie), not a rater tie outcome; a Rao-Kupper nu fitted to it would measure panel disagreement, not tie propensity. Marginal lower bound nu >= 1.118 from f = 0.0558.",
+ "script": "experiments/measure_helpsteer3_ties.py"
+}

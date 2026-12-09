@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:04.400 --> 00:00:13.533
+If ν must be learned from the same labels, which margin should we ask about?
+
+00:00:13.533 --> 00:00:19.067
+First, how much does the peak gain over zero margin? For ν>3:
+
+00:00:19.067 --> 00:00:22.033
+since (ν+1)²=8(ν-1)+(ν-3)².
+
+00:00:22.033 --> 00:00:29.267
+Near ν=3 it gains almost nothing: 0.5% at ν=3.3, 2.3% at ν=3.7.
+
+00:00:29.267 --> 00:00:35.567
+Further out it grows: 22.5% at ν=6, 68% at ν=10.
+
+00:00:35.567 --> 00:00:38.867
+And this assumes ν is known exactly.
+
+00:00:39.167 --> 00:00:45.100
+With ν unknown, each label informs two numbers: ξ and κ=logν.
+
+00:00:45.100 --> 00:00:51.933
+The information left for ξ is λ-γ²/τ: estimating ν uses up part of it.
+
+00:00:51.933 --> 00:00:58.300
+Example: λ=0.2, γ=0.1, τ=0.5 give 0.2-0.01/0.5=0.18.
+
+00:00:58.300 --> 00:01:02.400
+At zero margin γ=0: learning ν there costs nothing.
+
+00:01:03.400 --> 00:01:06.767
+For Rao–Kupper ties this works out to:
+
+00:01:06.767 --> 00:01:10.433
+e^ξ+e^-ξ is smallest at ξ=0, and so is the denominator.
+
+00:01:10.433 --> 00:01:14.333
+So the information is largest at ξ=0, for every ν>1.
+
+00:01:15.333 --> 00:01:20.967
+At ν=6, with ν known: two peaks at ξ=±1.67.
+
+00:01:20.967 --> 00:01:26.867
+With ν estimated, the side peaks are gone: one peak, at ξ=0.
+
+00:01:26.867 --> 00:01:30.967
+At ξ=0 the two curves meet: there γ=0 and nothing is lost.
+
+00:01:31.267 --> 00:01:36.200
+For a whole reward model, each pair's direction z matters too.
+
+00:01:36.200 --> 00:01:40.700
+Which batch is best for a whole reward model is a question for experiments.
+
+00:01:40.800 --> 00:01:45.700
+Next: what the experiments found.

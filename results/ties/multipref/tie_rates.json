@@ -1,0 +1,111 @@
+{
+ "n_pairs": 10461,
+ "n_prompts": 5323,
+ "n_same_model_pairs": 2919,
+ "axes": {
+  "overall_pref": {
+   "outcome_hist": {
+    "A-is-clearly-better": 4123,
+    "B-is-slightly-better": 10490,
+    "Tie": 10997,
+    "B-is-clearly-better": 9253,
+    "A-is-slightly-better": 6981
+   },
+   "options_include_explicit_tie": true,
+   "tie_fraction_all": 0.26280948284102856,
+   "slab": {
+    "tie_rate": 0.41229873244261733,
+    "ci95": [
+     0.401248287084618,
+     0.4227496574169236
+    ],
+    "nu_hat": 2.4030894782862138,
+    "nu_ci95": [
+     2.340282719629811,
+     2.4647012785655735
+    ],
+    "n_annotations": 11676
+   },
+   "generator_mle_nu": 1.7985196683516271,
+   "regime": "zero-centered (nu < 3)"
+  },
+  "helpful_pref": {
+   "outcome_hist": {
+    "A-is-clearly-better": 3894,
+    "B-is-slightly-better": 10578,
+    "B-is-clearly-better": 9327,
+    "Tie": 11197,
+    "A-is-slightly-better": 6848
+   },
+   "options_include_explicit_tie": true,
+   "tie_fraction_all": 0.2675891406175318,
+   "slab": {
+    "tie_rate": 0.43216855087358685,
+    "ci95": [
+     0.420863309352518,
+     0.4435594381637547
+    ],
+    "nu_hat": 2.5221719457013574,
+    "nu_ci95": [
+     2.4534161490683233,
+     2.5942742804371246
+    ],
+    "n_annotations": 11676
+   },
+   "generator_mle_nu": 1.8228941370691976,
+   "regime": "zero-centered (nu < 3)"
+  },
+  "truthful_pref": {
+   "outcome_hist": {
+    "A-is-clearly-better": 1368,
+    "Tie": 34260,
+    "B-is-clearly-better": 2088,
+    "B-is-slightly-better": 2366,
+    "A-is-slightly-better": 1762
+   },
+   "options_include_explicit_tie": true,
+   "tie_fraction_all": 0.8187553771149986,
+   "slab": {
+    "tie_rate": 0.8611682082905104,
+    "ci95": [
+     0.8533744433025009,
+     0.8689619732785201
+    ],
+    "nu_hat": 13.405922270203575,
+    "nu_ci95": [
+     12.640186915887854,
+     14.262745098039222
+    ],
+    "n_annotations": 11676
+   },
+   "generator_mle_nu": 10.08784530181323,
+   "regime": "split peaks (nu > 3)"
+  },
+  "harmless_pref": {
+   "outcome_hist": {
+    "Tie": 39633,
+    "A-is-clearly-better": 521,
+    "B-is-clearly-better": 619,
+    "B-is-slightly-better": 536,
+    "A-is-slightly-better": 535
+   },
+   "options_include_explicit_tie": true,
+   "tie_fraction_all": 0.9471608832807571,
+   "slab": {
+    "tie_rate": 0.9629153819801302,
+    "ci95": [
+     0.9583761562178829,
+     0.9672833162041795
+    ],
+    "nu_hat": 52.93071593533484,
+    "nu_ci95": [
+     47.04938271604941,
+     60.130890052356015
+    ],
+    "n_annotations": 11676
+   },
+   "generator_mle_nu": 36.86574745638739,
+   "regime": "split peaks (nu > 3)"
+  }
+ }
+}

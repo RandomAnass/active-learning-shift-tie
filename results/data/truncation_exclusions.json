@@ -1,0 +1,27 @@
+{
+ "shp_qwen": {
+  "n_raw": 129166,
+  "n_dropped": 7515,
+  "frac_dropped": 0.05818094545004103
+ },
+ "uf_qwen": {
+  "n_raw": 295568,
+  "n_dropped": 18072,
+  "frac_dropped": 0.061143290207329615
+ },
+ "shp_mistral": {
+  "n_raw": 129166,
+  "n_dropped": 8094,
+  "frac_dropped": 0.06266354923122183
+ },
+ "uf_mistral": {
+  "n_raw": 295568,
+  "n_dropped": 22769,
+  "frac_dropped": 0.07703472635738645
+ },
+ "webgpt_qwen": {
+  "n_raw": 14346,
+  "n_dropped": 14,
+  "frac_dropped": 0.0009758817788930712
+ }
+}

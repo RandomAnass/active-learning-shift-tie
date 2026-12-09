@@ -1,0 +1,994 @@
+WEBVTT
+
+00:00:05.800 --> 00:00:10.967
+Which comparisons should we pay people to label?
+
+00:00:10.967 --> 00:00:15.567
+A language model writes two different answers to the same prompt.
+
+00:00:15.567 --> 00:00:18.833
+Both are fluent. Fluent is not the same as helpful.
+
+00:00:18.833 --> 00:00:24.333
+A person picks the better answer, or says they are about equal: a tie.
+
+00:00:24.333 --> 00:00:27.300
+This rater prefers A.
+
+00:00:27.300 --> 00:00:33.633
+Comparing is easier than scoring: is answer A a 6 or a 7 out of 10?
+
+00:00:33.733 --> 00:00:40.300
+Post-training turns such labels into a better model in four steps.
+
+00:00:40.300 --> 00:00:45.800
+Each label costs a person's time, or a paid call to a judge model.
+
+00:00:45.800 --> 00:00:51.333
+A reward model r gives every answer a number: higher for preferred answers.
+
+00:00:51.333 --> 00:00:55.600
+A tie is likeliest when the two numbers are close.
+
+00:00:55.600 --> 00:01:00.500
+The paper studies reward models; it does not tune the language model.
+
+00:01:00.500 --> 00:01:05.000
+It asks which comparisons to send through the costly arrow.
+
+00:01:05.200 --> 00:01:09.267
+Each dot is one candidate pair: a prompt with two answers.
+
+00:01:09.267 --> 00:01:15.400
+The budget is T labels: only a small share of the pairs can be bought.
+
+00:01:15.400 --> 00:01:18.967
+Passive sampling buys pairs at random.
+
+00:01:18.967 --> 00:01:24.167
+Active learning: those first labels form a pilot that fits a rough model.
+
+00:01:24.167 --> 00:01:29.967
+The model predicts A on one side of its boundary and B on the other.
+
+00:01:29.967 --> 00:01:34.567
+Uncertainty sampling, the usual rule, buys the pairs nearest the boundary.
+
+00:01:34.567 --> 00:01:38.667
+Is that rule enough? Not when the pool mixes sources that disagree.
+
+00:01:38.867 --> 00:01:43.767
+Every label is two choices: which source, and which pair inside it.
+
+00:01:43.767 --> 00:01:47.733
+The sources disagree: each would draw its own boundary.
+
+00:01:47.733 --> 00:01:53.267
+Counting the pool gives its source mix π: 80% general, 20% safety.
+
+00:01:53.267 --> 00:01:58.200
+First complication: deployment q puts 80% on one source (here safety).
+
+00:01:58.200 --> 00:02:03.733
+The pool π is not the deployment q: a shift.
+
+00:02:03.633 --> 00:02:09.167
+One reward model draws one boundary. The mix m decides where it lands.
+
+00:02:09.167 --> 00:02:15.967
+Buy like the pool: it follows general tasks. Buy like q: it moves to safety.
+
+00:02:15.967 --> 00:02:20.233
+More labels do not fix this: the mix sets the target, even with unlimited data.
+
+00:02:20.233 --> 00:02:23.500
+Which m serves q best?
+
+00:02:23.500 --> 00:02:28.567
+In the paper, buying in q's proportions did as well as reweighting.
+
+00:02:28.567 --> 00:02:32.867
+The deployment-shift part shows when reweighting helps, and by how much.
+
+00:02:33.167 --> 00:02:36.533
+The second complication: raters often answer tie.
+
+00:02:36.533 --> 00:02:40.700
+In Arena-55k, 31% of the 55,567 comparisons are ties.
+
+00:02:40.700 --> 00:02:45.767
+Ties move the most informative pair only above half ties at equal reward.
+
+00:02:45.767 --> 00:02:50.433
+Arena is below that line: pairs nearest the boundary still teach most.
+
+00:02:50.433 --> 00:02:54.933
+Above it, picking the predicted best pairs did not reliably beat random picks.
+
+00:02:55.233 --> 00:03:01.133
+Which to buy? The mix follows deployment; the pairs depend on ties.
+
+00:03:07.231 --> 00:03:14.898
+Answer x_a is better than answer x_b. How likely is a rater to prefer x_a?
+
+00:03:14.898 --> 00:03:21.431
+Give each answer a hidden quality score s(x): here 2.5 and 1.7.
+
+00:03:21.431 --> 00:03:28.464
+The gap (the margin) is 0.8: a bigger gap should make x_a likelier to win.
+
+00:03:28.964 --> 00:03:34.198
+Choose weights e^s(x): each answer wins in proportion to its weight.
+
+00:03:34.198 --> 00:03:38.764
+Divide top and bottom by e^s(x_a).
+
+00:03:38.764 --> 00:03:42.731
+e^s(x_a) over itself is 1.
+
+00:03:42.731 --> 00:03:48.998
+Subtract the exponents, then write the exponent as minus the gap.
+
+00:03:48.998 --> 00:03:55.998
+Only the gap is left. Call 1/(1+e^-t) the sigmoid σ(t).
+
+00:03:55.998 --> 00:03:58.564
+So P(x_a wins)=σ(s(x_a)-s(x_b)): the sigmoid of the gap.
+
+00:03:58.564 --> 00:04:02.831
+With the gap 0.8: σ(0.8)=1/(1+e^-0.8)=0.690.
+
+00:04:02.831 --> 00:04:07.731
+So a rater prefers x_a with probability 0.690.
+
+00:04:08.631 --> 00:04:16.398
+As a curve, σ is a soft step; a gap of 0 is a coin flip, σ(0)=1/2.
+
+00:04:16.398 --> 00:04:20.764
+Our gap 0.8 sits at height 0.690.
+
+00:04:20.764 --> 00:04:26.964
+Swap the answers (gap -0.8): the chances add to 1, so σ(-t)=1-σ(t).
+
+00:04:26.964 --> 00:04:31.298
+How steep is the sigmoid? Write σ(t)=(1+e^-t)⁻¹ and differentiate.
+
+00:04:31.298 --> 00:04:35.964
+Chain rule: (u⁻¹)'=-u⁻²u', with u=1+e^-t and u'=-e^-t.
+
+00:04:35.964 --> 00:04:42.431
+The two minus signs cancel; then split the square into two factors.
+
+00:04:42.431 --> 00:04:45.864
+The first factor is σ(t) itself.
+
+00:04:45.864 --> 00:04:53.031
+The second: e^-t=(1+e^-t)-1, so it equals 1-σ(t).
+
+00:04:53.031 --> 00:04:57.764
+So σ'=σ (1-σ): σ times 1-σ.
+
+00:04:57.764 --> 00:05:01.831
+At t=0.8 the slope is 0.690×0.310=0.214.
+
+00:05:01.831 --> 00:05:08.664
+σ(1-σ) is largest where σ=1/2: at t=0 the slope is 1/4.
+
+00:05:09.764 --> 00:05:14.998
+A frozen language model (weights unchanged) turns each answer into φ(x).
+
+00:05:14.998 --> 00:05:21.198
+The score is linear in it: s(x)=θᵀφ(x), with a weight vector θ.
+
+00:05:21.198 --> 00:05:26.164
+Here s(x_a)=2.5 and s(x_b)=1.7: the scores from the start.
+
+00:05:26.164 --> 00:05:30.231
+The gap uses only the difference z=φ(x_a)-φ(x_b).
+
+00:05:30.231 --> 00:05:38.464
+So the gap is θᵀ z; call this margin ξ. Here ξ=0.8, as before.
+
+00:05:38.464 --> 00:05:45.298
+A label y is 1 if the rater prefers x_a (a + label), else 0.
+
+00:05:45.298 --> 00:05:50.264
+p=σ(ξ)=0.690 is the model's predicted chance of a +.
+
+00:05:50.264 --> 00:05:53.031
+Fitting maximizes log p(y). Chain rule: ξ=θᵀ z adds the factor z.
+
+00:05:53.031 --> 00:05:57.398
+With σ'=σ(1-σ), the σ cancels: (1-σ(ξ)) z.
+
+00:05:57.398 --> 00:06:01.864
+For y=0 the same steps give -σ(ξ) z.
+
+00:06:01.864 --> 00:06:07.464
+Both at once: each label's log-loss gradient pulls θ by (y-p) z.
+
+00:06:07.464 --> 00:06:13.698
+A gradient step of size η; fitting adds these pulls over all labels.
+
+00:06:13.698 --> 00:06:22.498
+A + label pulls θ along z by 1-0.690=0.31; a - label pulls back by 0.69.
+
+00:06:22.498 --> 00:06:25.698
+The surprise pulls harder. This slope returns as how much one label teaches.
+
+00:06:25.998 --> 00:06:30.298
+Bradley–Terry in one card. Next: how much does one label teach?
+
+00:06:37.295 --> 00:06:45.895
+Three pairs of answers. Labels cost money: which would you buy?
+
+00:06:45.895 --> 00:06:50.495
+A pair is one prompt with two answers, A and B.
+
+00:06:50.495 --> 00:06:58.295
+A rater's label Y is + (A better) or - (B better); y is 1 or 0.
+
+00:06:58.295 --> 00:07:05.128
+The model's margin ξ is its current guess of how much better A is.
+
+00:07:05.128 --> 00:07:12.595
+The sigmoid σ turns ξ into the chance of +: the blue share of each bar.
+
+00:07:12.595 --> 00:07:17.562
+The chance of - is 1-σ(ξ), the orange share.
+
+00:07:17.562 --> 00:07:21.462
+But ξ is only a guess. Each label we buy corrects it.
+
+00:07:21.762 --> 00:07:29.595
+Take one pair with guess ξ=0.8: + has chance 0.69, - has 0.31.
+
+00:07:29.595 --> 00:07:36.162
+Why a log? log p is steep where p is small: a surprising label pushes harder.
+
+00:07:36.162 --> 00:07:43.262
+The slope of log p at our guess says which way to move ξ, and how hard.
+
+00:07:43.262 --> 00:07:52.662
+On the ξ axis: a + pushes ξ up by 0.31, a - pushes it down by 0.69.
+
+00:07:52.662 --> 00:08:00.962
+This push is the score U. An update moves ξ by a small step size times U.
+
+00:08:04.162 --> 00:08:07.895
+In symbols, the score is U=(d)/(dξ)log p(Y|ξ).
+
+00:08:07.895 --> 00:08:16.428
+For a + label, p(Y|ξ) is p(+)=σ(ξ).
+
+00:08:16.428 --> 00:08:21.895
+The slope of a log is the function's slope divided by the function.
+
+00:08:21.895 --> 00:08:26.828
+The sigmoid's slope is σ'=σ(1-σ); derived in the Bradley–Terry part.
+
+00:08:26.828 --> 00:08:32.895
+Put it in for σ'(ξ).
+
+00:08:32.895 --> 00:08:40.428
+σ(ξ) is both above and below the line, so it cancels.
+
+00:08:40.428 --> 00:08:46.328
+So a + label pushes by 1-σ(ξ)=p(-): the chance we were wrong.
+
+00:08:46.328 --> 00:08:51.295
+At ξ=0.8 that is 0.31: the slope we measured.
+
+00:08:51.295 --> 00:08:59.828
+For a - label, p(Y|ξ) is p(-)=1-σ(ξ).
+
+00:08:59.828 --> 00:09:05.695
+Same rule. The slope of 1-σ is -σ': the minus is the chain rule.
+
+00:09:05.695 --> 00:09:11.762
+Again put in σ'=σ(1-σ).
+
+00:09:11.762 --> 00:09:17.795
+Now 1-σ(ξ) cancels, above and below.
+
+00:09:17.795 --> 00:09:24.395
+So a - label pushes by -σ(ξ). At ξ=0.8: -0.69.
+
+00:09:24.395 --> 00:09:28.962
+The surprise: the less likely label (-, 31%) pushes harder (0.69).
+
+00:09:28.962 --> 00:09:34.562
+One formula for both labels starts from the + push, U=1-σ(ξ).
+
+00:09:34.562 --> 00:09:42.495
+Write y=1 for + and y=0 for -: then the 1 is y.
+
+00:09:42.495 --> 00:09:47.828
+With y=0 it gives 0-σ(ξ)=-σ(ξ): the - push too.
+
+00:09:47.828 --> 00:09:52.462
+One formula for the push of either label: U=y-σ(ξ).
+
+00:09:52.462 --> 00:09:56.862
+Next: on average, how much does one label teach?
+
+00:10:01.260 --> 00:10:04.927
+On average, how much does one label teach?
+
+00:10:04.927 --> 00:10:09.593
+From part 1: a label pushes our guess ξ by the score U.
+
+00:10:09.593 --> 00:10:16.160
+The average push: weight each push by the probability of its label.
+
+00:10:16.160 --> 00:10:22.893
+They cancel. If our guess ξ is right, labels push it neither way on average.
+
+00:10:22.893 --> 00:10:32.660
+So measure their size: square each push. Squares never cancel, and add simply.
+
+00:10:32.660 --> 00:10:35.460
+0.69·0.31²+0.31·0.69²≈0.214.
+
+00:10:36.460 --> 00:10:42.093
+As a picture: width = probability, height = push².
+
+00:10:42.093 --> 00:10:47.327
+The two areas add up to the average squared push, 0.214.
+
+00:10:47.327 --> 00:10:53.627
+In symbols, σ short for σ(ξ): pushes 1-σ and -σ (green).
+
+00:10:53.627 --> 00:10:59.493
+Write each square as a product.
+
+00:10:59.493 --> 00:11:03.627
+Each term contains the factor σ(1-σ).
+
+00:11:03.627 --> 00:11:07.193
+Lift out σ from both terms,
+
+00:11:07.193 --> 00:11:12.360
+then 1-σ from both terms.
+
+00:11:12.360 --> 00:11:19.593
+What is left in the bracket adds up: (1-σ)+σ=1.
+
+00:11:19.593 --> 00:11:24.960
+At ξ=0.8: 0.69×0.31=0.214, the total area.
+
+00:11:24.960 --> 00:11:28.627
+Does a bigger average squared push mean a smaller error?
+
+00:11:28.627 --> 00:11:34.227
+Buy n=400 labels for one pair, estimate ξ; repeat 60 times.
+
+00:11:34.227 --> 00:11:40.127
+At ξ=0 the estimates huddle; at ξ=4 they scatter about 4 times wider.
+
+00:11:40.127 --> 00:11:44.193
+More information, less error: the spread is about 1/ E[U²].
+
+00:11:44.193 --> 00:11:48.260
+For large n the variance of the estimate is 1/(n E[U²]).
+
+00:11:48.260 --> 00:11:52.760
+In the paper the estimate is of θ, along the pair's direction z.
+
+00:11:53.060 --> 00:12:00.160
+So the average squared push measures how much a label teaches.
+
+00:12:00.160 --> 00:12:04.127
+Its name: the Fisher information λ(ξ)=σ(ξ)(1-σ(ξ)).
+
+00:12:04.627 --> 00:12:10.827
+Each margin gives one total area. Ours, 0.214 at ξ=0.8, is one point.
+
+00:12:10.827 --> 00:12:15.760
+Do it for every margin: that is the curve λ(ξ).
+
+00:12:15.760 --> 00:12:21.593
+At ξ=0 the label is a fair coin: maximal uncertainty.
+
+00:12:21.593 --> 00:12:26.527
+So the label is most informative there: λ=0.25, the peak.
+
+00:12:26.527 --> 00:12:33.727
+At ξ=2 the model expects + (88%): λ=0.105.
+
+00:12:33.727 --> 00:12:41.460
+At ξ=4 it is almost sure (98%): λ=0.018, little to learn.
+
+00:12:41.460 --> 00:12:45.860
+Negative margins mirror positive ones (swap A and B).
+
+00:12:46.160 --> 00:12:54.627
+Back to the question: which pair would you buy?
+
+00:12:54.627 --> 00:12:59.927
+0.25/0.018: the pair at ξ=0 teaches about 14 times more.
+
+00:12:59.927 --> 00:13:05.127
+The usual rule asks where the model is least sure: margin near zero.
+
+00:13:05.127 --> 00:13:07.893
+It is called margin sampling.
+
+00:13:07.893 --> 00:13:12.193
+Is the most informative label always the best one to buy?
+
+00:13:12.493 --> 00:13:17.593
+Next: labels come from several sources. Which ones should we buy?
+
+00:13:25.089 --> 00:13:30.989
+Two rater groups disagree. Does the label mix change what we learn?
+
+00:13:30.989 --> 00:13:36.822
+The model cannot tell the groups apart: it outputs one probability p for both.
+
+00:13:36.822 --> 00:13:40.856
+Buy 80% of the labels from general raters.
+
+00:13:40.856 --> 00:13:48.356
+The best single p is then the average win rate of the mix: 0.68.
+
+00:13:48.356 --> 00:13:54.022
+Deployed on a 20/80 population, the right answer is 0.32.
+
+00:13:54.022 --> 00:13:59.589
+More 80/20 labels: the estimate settles ever closer to 0.68.
+
+00:13:59.589 --> 00:14:02.356
+No number of 80/20 labels moves it to 0.32.
+
+00:14:02.356 --> 00:14:06.022
+The fit with unlimited labels is the target. The label mix moves it.
+
+00:14:06.322 --> 00:14:09.589
+Here every label weighs the same, so label shares alone set p^*.
+
+00:14:09.589 --> 00:14:12.956
+In general, each source is a loss with its own best answer and its own curvature.
+
+00:14:12.956 --> 00:14:18.022
+R_k: the loss of source k. Lowest at θ_k, sharper for larger H_k.
+
+00:14:18.022 --> 00:14:22.689
+Pool labels with shares m_1,m_2: the fit θ_m minimizes m_1R_1+m_2R_2.
+
+00:14:22.689 --> 00:14:31.256
+Change the mix: the pooled curve and its minimum θ_m slide.
+
+00:14:31.256 --> 00:14:35.889
+The grey dot is the plain share-weighted answer, m_1·1+m_2·0=m_1.
+
+00:14:35.889 --> 00:14:40.456
+A source enters with its share of curvature, not its share of labels.
+
+00:14:40.456 --> 00:14:44.122
+Setting the slope of m_1R_1+m_2R_2 to zero gives its minimum:
+
+00:14:44.122 --> 00:14:49.789
+Substituting the example values:
+
+00:14:49.789 --> 00:14:54.656
+A term times 0 vanishes; times 1 changes nothing.
+
+00:14:54.656 --> 00:15:01.522
+With m_2=1-m_1, the bottom is 4m_1+1-m_1=1+3m_1.
+
+00:15:01.522 --> 00:15:06.689
+At the deployment mix q=(1/2,1/2), put m_1=1/2:
+
+00:15:06.689 --> 00:15:10.956
+The target is θ_q=0.8, although the two best answers average to 0.5.
+
+00:15:10.956 --> 00:15:15.022
+What does a moved target cost, compared with label noise?
+
+00:15:15.022 --> 00:15:21.622
+Estimates θ̂_m from T labels scatter around θ_m; deployment wants θ_q.
+
+00:15:21.622 --> 00:15:26.922
+Average squared miss = squared offset of the centre + spread.
+
+00:15:26.922 --> 00:15:30.789
+Deployment judges a fit by its loss there: R_q=q_1R_1+q_2R_2.
+
+00:15:30.789 --> 00:15:34.822
+Its expected excess splits the same way (the paper's Proposition 1):
+
+00:15:34.822 --> 00:15:39.122
+The first term stays as the budget T grows; the second shrinks like 1/T.
+
+00:15:41.022 --> 00:15:45.289
+‖·‖_H_q weighs by deployment curvature: H_q=1/2·4+1/2·1=5/2.
+
+00:15:45.289 --> 00:15:49.356
+A_m: the pooled curvature, the bottom of θ_m: 1+3m_1.
+
+00:15:49.356 --> 00:15:53.789
+Label noise V: how much single labels scatter. B_m pools it.
+
+00:15:53.789 --> 00:15:57.056
+In one dimension the trace is just a product.
+
+00:15:57.056 --> 00:16:00.689
+Substituting: both terms as functions of the label share m_1.
+
+00:16:00.689 --> 00:16:07.322
+Placement (orange), estimation (blue) and their sum, at T=10 labels.
+
+00:16:07.322 --> 00:16:11.989
+Without weights, the best mix moves away from q toward the precise source.
+
+00:16:11.989 --> 00:16:17.222
+A larger budget shrinks the blue term: at T=100 the best mix is 0.538.
+
+00:16:17.222 --> 00:16:21.089
+At m=q the risk is 1/T: no placement error, only estimation.
+
+00:16:21.089 --> 00:16:26.156
+Minimizing only the noise term buys only source 1: blue shrinks, orange grows.
+
+00:16:26.156 --> 00:16:31.156
+Next: can weighting keep the target fixed, whatever mix we buy?
+
+00:16:35.554 --> 00:16:43.754
+Can we buy labels in any mix and still learn the deployment target?
+
+00:16:43.754 --> 00:16:49.254
+Without weights the mix moves the target: at T=10 the best is m_1=0.829.
+
+00:16:50.254 --> 00:16:56.221
+Buy with mix m=(0.8, 0.2), but deploy on q=(0.2, 0.8).
+
+00:16:56.221 --> 00:17:00.887
+Weight every label from source k by w_k=q_k/m_k.
+
+00:17:00.887 --> 00:17:05.654
+Here w=(0.25, 4): common labels count less, rare labels more.
+
+00:17:05.654 --> 00:17:11.521
+Weighted, the bought shares become the deployment shares.
+
+00:17:11.521 --> 00:17:17.421
+With _k the average loss on source k, the weighted objective is:
+
+00:17:17.421 --> 00:17:22.287
+m_k cancels: it is the deployment objective, whatever m is.
+
+00:17:22.287 --> 00:17:27.754
+We cannot reweight what we never observe: q_k>0 needs m_k>0.
+
+00:17:27.854 --> 00:17:32.121
+The price: a few heavily weighted labels dominate the fit.
+
+00:17:32.121 --> 00:17:36.787
+The effective sample size counts how many equal labels they are worth:
+
+00:17:36.787 --> 00:17:41.454
+Here: 100²/325=30.8.
+
+00:17:41.454 --> 00:17:46.154
+A hundred labels behave like thirty-one.
+
+00:17:46.354 --> 00:17:52.021
+Back to the example's q=(1/2,1/2). With weights, the risk is pure estimation:
+
+00:17:52.021 --> 00:17:57.687
+m_kw_k²: the squared weights behind the ESS; a_k: source k's label noise V_k...
+
+00:17:57.687 --> 00:18:02.954
+...in deployment curvature H_q=5/2; in one dimension the trace is a ratio.
+
+00:18:02.954 --> 00:18:07.021
+With w_k=q_k/m_k: m_kw_k²=q_k²/m_k (the paper's Proposition 2).
+
+00:18:07.021 --> 00:18:12.087
+In the example, source 2 is nine times noisier: a=(0.4, 3.6).
+
+00:18:12.087 --> 00:18:15.754
+Split each term q_k√(a_k) into two factors.
+
+00:18:15.754 --> 00:18:21.421
+Cauchy–Schwarz bounds the sum by a product of two root sums of squares.
+
+00:18:21.421 --> 00:18:26.487
+The shares sum to 1; square both sides: the risk has a floor.
+
+00:18:26.487 --> 00:18:31.721
+Equality when the two factors are proportional, that is, m_k q_k√(a_k):
+
+00:18:31.721 --> 00:18:34.721
+Its name: square-root (Neyman) allocation.
+
+00:18:35.421 --> 00:18:40.087
+In the example, √a is in ratio 1:3, so m^IW★=(1/4,3/4).
+
+00:18:40.087 --> 00:18:44.354
+Noisy sources get more labels than their deployment share.
+
+00:18:44.354 --> 00:18:48.854
+Its risk is 4/(5T), against 1/T at m=q.
+
+00:18:48.954 --> 00:18:55.154
+Two optimal designs, on the share axis m_1; deployment sits at q=1/2.
+
+00:18:55.154 --> 00:18:59.421
+Unweighted: buy the precise source and accept a moved target.
+
+00:18:59.421 --> 00:19:03.687
+Weighted: keep the target and buy the noisy source.
+
+00:19:03.687 --> 00:19:06.354
+Which wins depends on the budget T:
+
+00:19:06.354 --> 00:19:11.021
+White: the best unweighted risk over m_1, from part 1's formula.
+
+00:19:11.021 --> 00:19:15.654
+Teal: the best weighted risk, 4/(5T), so T×risk =0.8.
+
+00:19:15.654 --> 00:19:20.921
+Below 32.5 labels, unweighted wins; above, weighted wins.
+
+00:19:20.921 --> 00:19:25.221
+That threshold belongs to these numbers, not to every problem.
+
+00:19:25.521 --> 00:19:30.421
+Next: which pairs to query, when raters may answer “tie”?
+
+00:19:37.919 --> 00:19:46.352
+Raters may also answer “tie”. How likely is each of the three answers?
+
+00:19:46.852 --> 00:19:53.052
+A rater perceives the margin ξ plus random noise: a bell around ξ.
+
+00:19:53.052 --> 00:19:59.252
+Without ties: right of 0 means +, left of 0 means -.
+
+00:19:59.252 --> 00:20:05.852
+The blue area is the chance of +: σ(ξ), as in Bradley–Terry.
+
+00:20:05.852 --> 00:20:11.752
+With ties: a “too close to call” zone from -logν to +logν.
+
+00:20:11.752 --> 00:20:17.386
+ν sets the width 2logν of the zone. Here ν=3.
+
+00:20:17.386 --> 00:20:23.586
+Its name: the tie parameter ν. With ν=1 the zone has zero width.
+
+00:20:23.586 --> 00:20:29.619
+Three areas, three answers: p_+ (blue), p_0 (tie, purple), p_- (orange).
+
+00:20:29.619 --> 00:20:35.819
+The blue area starts at logν: p_+=σ(ξ-logν). The orange one mirrors it.
+
+00:20:35.819 --> 00:20:46.486
+With σ(u)=1/(1+e^-u) and e^logν=ν:
+
+00:20:46.486 --> 00:20:53.186
+Multiply top and bottom of p_+ by e^ξ.
+
+00:20:54.386 --> 00:20:58.419
+A tie gets what is left: p_0=1-p_+-p_-.
+
+00:20:58.419 --> 00:21:04.286
+Put in the two formulas.
+
+00:21:04.286 --> 00:21:11.352
+Write all three over one denominator, (ν+e^ξ)(1+ν e^ξ).
+
+00:21:11.352 --> 00:21:14.719
+Multiply out the top.
+
+00:21:14.719 --> 00:21:19.752
+Matching terms cancel: ν, e^ξ and ν e^2ξ.
+
+00:21:19.752 --> 00:21:29.019
+What is left: ν²e^ξ-e^ξ=(ν²-1)e^ξ.
+
+00:21:29.019 --> 00:21:32.352
+The tie probability: p_0=(ν²-1)e^ξ/((ν+e^ξ)(1+ν e^ξ)).
+
+00:21:35.752 --> 00:21:42.086
+At ν=3, ξ=1: p_+=0.475, p_0=0.415, p_-=0.109.
+
+00:21:42.086 --> 00:21:47.986
+At ν=1 the zone closes: no ties, and p_+=σ(ξ). That is Bradley–Terry.
+
+00:21:47.986 --> 00:21:53.219
+At zero margin and ν=1: a 50/50 guess, never a tie.
+
+00:21:53.219 --> 00:21:58.552
+Put e⁰=1 into p_0: at zero margin p_0=(ν²-1)/(ν+1)².
+
+00:21:58.552 --> 00:22:05.419
+Since ν²-1=(ν-1)(ν+1), one (ν+1) cancels.
+
+00:22:05.419 --> 00:22:08.886
+So p_0(0)=1/3 at ν=2,
+
+00:22:08.886 --> 00:22:14.519
+and 1/2 at ν=3: a zone of width 2log 3=2.20.
+
+00:22:14.519 --> 00:22:20.419
+A positive margin moves probability from - and from tie toward +.
+
+00:22:20.419 --> 00:22:25.319
+(ν-1)/(ν+1) is the tie rate at zero margin, not the share of ties in a dataset.
+
+00:22:25.819 --> 00:22:30.719
+Next: with ties allowed, which margin teaches the most?
+
+00:22:36.117 --> 00:22:41.784
+With ties allowed, which margin teaches the most?
+
+00:22:41.784 --> 00:22:46.450
+Write t=e^ξ, so zero margin means t=1.
+
+00:22:46.450 --> 00:22:51.484
+log p_+=ξ-log(ν+t), and t=e^ξ grows at rate t:
+
+00:22:51.484 --> 00:22:56.517
+so a + label pushes ξ by ν/(ν+t).
+
+00:22:56.517 --> 00:23:01.550
+log p_-=-log(1+ν t): a - label pushes by -ν t/(1+ν t).
+
+00:23:01.550 --> 00:23:07.684
+p_0=(ν²-1) p_+ p_-, so the push of a tie is the sum of the other two.
+
+00:23:07.684 --> 00:23:14.550
+Over one denominator: ν(1-t²)/((ν+t)(1+ν t)).
+
+00:23:14.550 --> 00:23:24.017
+At ν=3, ξ=1: + pushes up 0.52, - down 0.89, a tie down 0.37.
+
+00:23:24.017 --> 00:23:28.950
+A tie at a positive margin pulls ξ back toward 0.
+
+00:23:28.950 --> 00:23:35.350
+At zero margin a tie does not push: it says nothing about A versus B.
+
+00:23:35.350 --> 00:23:40.917
+Call the three pushes s_+, s_-, s_0.
+
+00:23:41.017 --> 00:23:44.384
+Fisher information is the average squared push:
+
+00:23:44.384 --> 00:23:50.550
+Each term is a probability times a squared push.
+
+00:23:50.550 --> 00:23:55.750
+Over the common denominator (ν+t)³(1+ν t)³, with ν²t taken out:
+
+00:23:56.650 --> 00:24:01.017
+The bracket factors into three pieces:
+
+00:24:01.017 --> 00:24:08.884
+Multiplied out, both sides give the same polynomial.
+
+00:24:08.884 --> 00:24:17.650
+One (ν+t) and one (1+ν t) cancel against the denominator.
+
+00:24:17.650 --> 00:24:21.684
+The information with ties, for any ν.
+
+00:24:21.684 --> 00:24:26.650
+No ties, ν=1: the last bracket becomes (t+1)².
+
+00:24:26.650 --> 00:24:29.750
+Two factors cancel: λ_1=t/(1+t)².
+
+00:24:29.750 --> 00:24:35.084
+With σ=t/(1+t) and 1-σ=1/(1+t): σ(1-σ), as for Bradley–Terry.
+
+00:24:35.084 --> 00:24:39.150
+At zero margin, t=1: λ_ν(0)=2ν²/(ν+1)³.
+
+00:24:39.150 --> 00:24:43.650
+Swapping t and 1/t swaps p_+ and p_-: λ_ν is the same at ξ and -ξ.
+
+00:24:45.150 --> 00:24:49.484
+Where is λ_ν largest? Its slope, differentiated and factored:
+
+00:24:49.484 --> 00:24:52.450
+with Q(t)=ν t²+(3-ν²)t+ν.
+
+00:24:52.450 --> 00:24:59.284
+ν³, t+1 and the denominator are positive: the sign is that of -(t-1) Q(t).
+
+00:24:59.284 --> 00:25:04.250
+Q=0 means t²-(ν-3/ν) t+1=0; its two roots multiply to 1.
+
+00:25:04.250 --> 00:25:13.384
+Real roots need ν-3/ν≥ 2. It climbs from -2 at ν=1 to 2 at ν=3.
+
+00:25:13.384 --> 00:25:23.084
+For ν≤3, Q≥0: the slope goes + then -. One peak, at t=1, that is ξ=0.
+
+00:25:23.084 --> 00:25:30.884
+For ν>3, roots 1/t_ν and t_ν: + - + -. Zero becomes a dip between two peaks.
+
+00:25:30.884 --> 00:25:35.450
+The larger root, and the peaks at ξ=±log t_ν.
+
+00:25:36.750 --> 00:25:44.650
+λ_ν(ξ) as ν grows. At ν=1 it is σ(1-σ): peak 0.25 at ξ=0.
+
+00:25:44.650 --> 00:25:51.850
+Up to ν=3 the peak stays at zero; at ν=3 the top is flat.
+
+00:25:51.850 --> 00:25:58.450
+Past 3 it splits: at ν=4 the peaks are at ξ=±1.07.
+
+00:25:58.450 --> 00:26:07.284
+At ν=6: ±1.67, with λ=0.257 against 0.210 at zero, a ratio of 1.225.
+
+00:26:07.284 --> 00:26:13.917
+At ν=10: ±2.26, and the ratio is 1.68.
+
+00:26:13.917 --> 00:26:17.584
+At every split peak a tie has probability exactly 1/2.
+
+00:26:17.584 --> 00:26:21.650
+ν=3 is where a zero-margin pair is a tie half the time.
+
+00:26:21.650 --> 00:26:26.317
+Above it, the best question is one where tie and not-tie are equally likely.
+
+00:26:26.817 --> 00:26:31.717
+This holds with ν known. Next: ν estimated from the same labels.
+
+00:26:37.116 --> 00:26:46.249
+If ν must be learned from the same labels, which margin should we ask about?
+
+00:26:46.249 --> 00:26:51.783
+First, how much does the peak gain over zero margin? For ν>3:
+
+00:26:51.783 --> 00:26:54.749
+since (ν+1)²=8(ν-1)+(ν-3)².
+
+00:26:54.749 --> 00:27:01.983
+Near ν=3 it gains almost nothing: 0.5% at ν=3.3, 2.3% at ν=3.7.
+
+00:27:01.983 --> 00:27:08.283
+Further out it grows: 22.5% at ν=6, 68% at ν=10.
+
+00:27:08.283 --> 00:27:11.583
+And this assumes ν is known exactly.
+
+00:27:11.883 --> 00:27:17.816
+With ν unknown, each label informs two numbers: ξ and κ=logν.
+
+00:27:17.816 --> 00:27:24.649
+The information left for ξ is λ-γ²/τ: estimating ν uses up part of it.
+
+00:27:24.649 --> 00:27:31.016
+Example: λ=0.2, γ=0.1, τ=0.5 give 0.2-0.01/0.5=0.18.
+
+00:27:31.016 --> 00:27:35.116
+At zero margin γ=0: learning ν there costs nothing.
+
+00:27:36.116 --> 00:27:39.483
+For Rao–Kupper ties this works out to:
+
+00:27:39.483 --> 00:27:43.149
+e^ξ+e^-ξ is smallest at ξ=0, and so is the denominator.
+
+00:27:43.149 --> 00:27:47.049
+So the information is largest at ξ=0, for every ν>1.
+
+00:27:48.049 --> 00:27:53.683
+At ν=6, with ν known: two peaks at ξ=±1.67.
+
+00:27:53.683 --> 00:27:59.583
+With ν estimated, the side peaks are gone: one peak, at ξ=0.
+
+00:27:59.583 --> 00:28:03.683
+At ξ=0 the two curves meet: there γ=0 and nothing is lost.
+
+00:28:03.983 --> 00:28:08.916
+For a whole reward model, each pair's direction z matters too.
+
+00:28:08.916 --> 00:28:13.416
+Which batch is best for a whole reward model is a question for experiments.
+
+00:28:13.516 --> 00:28:18.416
+Next: what the experiments found.
+
+00:28:25.216 --> 00:28:30.283
+Which source mix, and which pairs, should we pay to label?
+
+00:28:30.283 --> 00:28:34.349
+First study: three datasets, each a mix of sources that disagree.
+
+00:28:34.349 --> 00:28:40.283
+Deployment mix q: 20% the pool's mix, 80% one target source.
+
+00:28:40.283 --> 00:28:45.216
+Each run has a 4,000-label budget, including a shared pilot.
+
+00:28:45.216 --> 00:28:50.749
+Pool-IW samples sources as the pool supplies them, then reweights to q.
+
+00:28:50.749 --> 00:28:54.716
+Optimized allocation (Opt-IW) samples to cut variance, then reweights.
+
+00:28:54.716 --> 00:29:00.483
+Count matching picks source counts as close to q as possible; no weights.
+
+00:29:01.583 --> 00:29:08.449
+Opt-IW vs Pool-IW, both targets averaged: accuracy +1.28 to +2.88.
+
+00:29:08.449 --> 00:29:13.083
+A star: p<.05 after Benjamini–Hochberg (BH) correction for multiple tests.
+
+00:29:13.083 --> 00:29:17.049
+Log loss, the primary endpoint: significant only on SHP.
+
+00:29:17.049 --> 00:29:21.649
+Effective sample size: with Pool-IW, a few heavily weighted labels dominate.
+
+00:29:21.649 --> 00:29:26.916
+Opt-IW's weights are more even: median fraction .63 to .98.
+
+00:29:26.916 --> 00:29:34.549
+Opt-IW vs count matching: no significant gain; worse on SHP (-.47, starred).
+
+00:29:34.549 --> 00:29:39.783
+Sandwich A-optimal: no weights; picks counts with least estimated variance.
+
+00:29:39.783 --> 00:29:45.249
+Placement–variance also counts how the mix moves the target from q.
+
+00:29:45.249 --> 00:29:51.083
+Placement–variance vs sandwich: accuracy better on SHP and HH-RLHF.
+
+00:29:51.083 --> 00:29:54.983
+Both endpoints improve significantly only on SHP.
+
+00:29:55.283 --> 00:29:59.149
+Second study: raters may also answer “tie”.
+
+00:29:59.149 --> 00:30:05.849
+The tie parameter ν sets how often they do: larger ν, more ties.
+
+00:30:05.849 --> 00:30:11.516
+Information: how much one label teaches about the margin ξ, the score gap.
+
+00:30:11.516 --> 00:30:16.483
+For ν below 3, information peaks at zero margin.
+
+00:30:16.483 --> 00:30:24.016
+Above 3 it peaks at two nonzero margins; for ν=6, at |ξ|=1.67.
+
+00:30:24.016 --> 00:30:29.483
+Four tie settings: Arena-55k and three UltraFeedback subsets.
+
+00:30:29.483 --> 00:30:35.149
+Rules: zero margin, a fixed off-center band (the ν=6 peak)...
+
+00:30:35.149 --> 00:30:39.249
+... and the peak computed from each dataset's estimate ν̂.
+
+00:30:40.749 --> 00:30:46.416
+Ternary accuracy: how often win, tie or loss is predicted right.
+
+00:30:46.416 --> 00:30:52.083
+Below 3, zero margin beats the off-center band at both budgets, as predicted.
+
+00:30:52.083 --> 00:30:58.316
+Truthfulness, just above 3 (ν̂=3.295): significant at 2,000, gone at 10,000.
+
+00:30:58.316 --> 00:31:03.983
+UltraChat (ν̂=5.33): zero margin wins at 10,000 (-.76, significant).
+
+00:31:03.983 --> 00:31:10.649
+So estimating ν and querying its peak is not a reliable rule.
+
+00:31:10.649 --> 00:31:15.749
+Limits: q is taken as given; features come from frozen encoders.

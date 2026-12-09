@@ -1,0 +1,218 @@
+{
+ "rank": 64,
+ "t_batch": 2000,
+ "axes": {
+  "overall_pref": {
+   "n_hist_annotations": 16088,
+   "pool_pairs": 4036,
+   "test_logloss_freq_baseline": 1.0615112263538558,
+   "history_max_abs_margin": 6.466915607452393,
+   "history_tie_rate_smallest_decile": 0.4112903225806452,
+   "models": {
+    "davidson": {
+     "nu_hat": 1.9391401272702213,
+     "nu_ci95": [
+      1.9070530761455669,
+      1.9701807949128975
+     ],
+     "nu_stability_seeds": [
+      1.950907437052118,
+      1.9535323915475327,
+      1.9449089036221312,
+      1.932128044116198,
+      1.9533874825019235
+     ],
+     "xi_star": 0.0,
+     "n_pool_near_peak": 0,
+     "n_pool_below_peak": 2018,
+     "history_nll_per_annotation": 1.037295120975261,
+     "test_logloss_model": 1.0525750628972457,
+     "beats_baseline": true,
+     "implied_tie_rate_at_zero": 0.31952887123570545,
+     "verdict": "NO-RUN (not above threshold with CI)"
+    },
+    "rk": {
+     "nu_hat": 1.8710734177728952,
+     "nu_ci95": [
+      1.840591620359521,
+      1.9011672992591124
+     ],
+     "nu_stability_seeds": [
+      1.8806774441613514,
+      1.8837040952444313,
+      1.8748145947221502,
+      1.8645060274476737,
+      1.8835331612756736
+     ],
+     "xi_star": 0.0,
+     "n_pool_near_peak": 0,
+     "n_pool_below_peak": 2018,
+     "history_nll_per_annotation": 1.007697956648589,
+     "test_logloss_model": 1.0151987884004237,
+     "beats_baseline": true,
+     "implied_tie_rate_at_zero": 0.3033964274060922,
+     "verdict": "NO-RUN (not above threshold with CI)"
+    }
+   }
+  },
+  "helpful_pref": {
+   "n_hist_annotations": 16088,
+   "pool_pairs": 4036,
+   "test_logloss_freq_baseline": 1.0614020064579472,
+   "history_max_abs_margin": 7.185359001159668,
+   "history_tie_rate_smallest_decile": 0.4218362282878412,
+   "models": {
+    "davidson": {
+     "nu_hat": 2.0141820559867742,
+     "nu_ci95": [
+      1.9820780752636176,
+      2.050009096627106
+     ],
+     "nu_stability_seeds": [
+      2.03531656498743,
+      2.018476102483928,
+      2.0206944444310864,
+      2.0134227793156323,
+      2.0307753231439527
+     ],
+     "xi_star": 0.0,
+     "n_pool_near_peak": 0,
+     "n_pool_below_peak": 2018,
+     "history_nll_per_annotation": 1.0183956500963451,
+     "test_logloss_model": 1.0333946889799352,
+     "beats_baseline": true,
+     "implied_tie_rate_at_zero": 0.33647007285854014,
+     "verdict": "NO-RUN (not above threshold with CI)"
+    },
+    "rk": {
+     "nu_hat": 1.9346627928752742,
+     "nu_ci95": [
+      1.903608547104848,
+      1.9690591122988936
+     ],
+     "nu_stability_seeds": [
+      1.953123658879972,
+      1.9401460753348168,
+      1.9389702311044599,
+      1.934088702125281,
+      1.9487845127163985
+     ],
+     "xi_star": 0.0,
+     "n_pool_near_peak": 0,
+     "n_pool_below_peak": 2018,
+     "history_nll_per_annotation": 0.9861571294404214,
+     "test_logloss_model": 0.9923718225207191,
+     "beats_baseline": true,
+     "implied_tie_rate_at_zero": 0.3184906951300957,
+     "verdict": "NO-RUN (not above threshold with CI)"
+    }
+   }
+  },
+  "truthful_pref": {
+   "n_hist_annotations": 16088,
+   "pool_pairs": 4036,
+   "test_logloss_freq_baseline": 0.6075498676428239,
+   "history_max_abs_margin": 8.388291358947754,
+   "history_tie_rate_smallest_decile": 0.8461538461538461,
+   "models": {
+    "davidson": {
+     "nu_hat": 13.698379519537319,
+     "nu_ci95": [
+      13.17755064526285,
+      14.29141868121874
+     ],
+     "nu_stability_seeds": [
+      14.038670981189034,
+      14.490876784528046,
+      14.0944809021856,
+      13.55640183357173,
+      14.061550186943887
+     ],
+     "xi_star": 2.5956110040554137,
+     "n_pool_near_peak": 556,
+     "n_pool_below_peak": 3997,
+     "history_nll_per_annotation": 0.5967147728508826,
+     "test_logloss_model": 0.6263654714567236,
+     "beats_baseline": false,
+     "implied_tie_rate_at_zero": 0.8639305783782785,
+     "verdict": "NO-RUN (peak support short) (no held-out calibration gain)"
+    },
+    "rk": {
+     "nu_hat": 13.277182197542395,
+     "nu_ci95": [
+      12.757869101719544,
+      13.853395340162955
+     ],
+     "nu_stability_seeds": [
+      13.593070273690381,
+      13.987557888582248,
+      13.614118274271256,
+      13.13129411327944,
+      13.603421986281965
+     ],
+     "xi_star": 2.5629592496816778,
+     "n_pool_near_peak": 567,
+     "n_pool_below_peak": 3992,
+     "history_nll_per_annotation": 0.5935806433754973,
+     "test_logloss_model": 0.6217883215587612,
+     "beats_baseline": false,
+     "implied_tie_rate_at_zero": 0.8599163355676536,
+     "verdict": "NO-RUN (peak support short) (no held-out calibration gain)"
+    }
+   }
+  },
+  "harmless_pref": {
+   "n_hist_annotations": 16088,
+   "pool_pairs": 4036,
+   "test_logloss_freq_baseline": 0.240642299653472,
+   "history_max_abs_margin": 19.792831420898438,
+   "history_tie_rate_smallest_decile": 0.9658808933002482,
+   "models": {
+    "davidson": {
+     "nu_hat": 111.48685440666559,
+     "nu_ci95": [
+      98.74909795986545,
+      125.69423316699753
+     ],
+     "nu_stability_seeds": [
+      108.55285014244038,
+      117.55514100565568,
+      113.63785440823513,
+      146.72754331334417,
+      136.13616833586818
+     ],
+     "xi_star": 4.713584788814987,
+     "n_pool_near_peak": 337,
+     "n_pool_below_peak": 3968,
+     "history_nll_per_annotation": 0.23752711223524522,
+     "test_logloss_model": 0.23911806450764894,
+     "beats_baseline": true,
+     "implied_tie_rate_at_zero": 0.9822201446511293,
+     "verdict": "NO-RUN (peak support short)"
+    },
+    "rk": {
+     "nu_hat": 110.5966599101439,
+     "nu_ci95": [
+      97.38069177918737,
+      124.40563814744083
+     ],
+     "nu_stability_seeds": [
+      107.56896568546475,
+      116.39233524863025,
+      112.05774270311943,
+      145.62547775974778,
+      134.83263415904108
+     ],
+     "xi_star": 4.705562787420242,
+     "n_pool_near_peak": 338,
+     "n_pool_below_peak": 3968,
+     "history_nll_per_annotation": 0.23728603702585002,
+     "test_logloss_model": 0.23858310931463422,
+     "beats_baseline": true,
+     "implied_tie_rate_at_zero": 0.9820783166663736,
+     "verdict": "NO-RUN (peak support short)"
+    }
+   }
+  }
+ }
+}

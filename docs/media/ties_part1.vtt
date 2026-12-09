@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:04.400 --> 00:00:12.833
+Raters may also answer “tie”. How likely is each of the three answers?
+
+00:00:13.333 --> 00:00:19.533
+A rater perceives the margin ξ plus random noise: a bell around ξ.
+
+00:00:19.533 --> 00:00:25.733
+Without ties: right of 0 means +, left of 0 means -.
+
+00:00:25.733 --> 00:00:32.333
+The blue area is the chance of +: σ(ξ), as in Bradley–Terry.
+
+00:00:32.333 --> 00:00:38.233
+With ties: a “too close to call” zone from -logν to +logν.
+
+00:00:38.233 --> 00:00:43.867
+ν sets the width 2logν of the zone. Here ν=3.
+
+00:00:43.867 --> 00:00:50.067
+Its name: the tie parameter ν. With ν=1 the zone has zero width.
+
+00:00:50.067 --> 00:00:56.100
+Three areas, three answers: p_+ (blue), p_0 (tie, purple), p_- (orange).
+
+00:00:56.100 --> 00:01:02.300
+The blue area starts at logν: p_+=σ(ξ-logν). The orange one mirrors it.
+
+00:01:02.300 --> 00:01:12.967
+With σ(u)=1/(1+e^-u) and e^logν=ν:
+
+00:01:12.967 --> 00:01:19.667
+Multiply top and bottom of p_+ by e^ξ.
+
+00:01:20.867 --> 00:01:24.900
+A tie gets what is left: p_0=1-p_+-p_-.
+
+00:01:24.900 --> 00:01:30.767
+Put in the two formulas.
+
+00:01:30.767 --> 00:01:37.833
+Write all three over one denominator, (ν+e^ξ)(1+ν e^ξ).
+
+00:01:37.833 --> 00:01:41.200
+Multiply out the top.
+
+00:01:41.200 --> 00:01:46.233
+Matching terms cancel: ν, e^ξ and ν e^2ξ.
+
+00:01:46.233 --> 00:01:55.500
+What is left: ν²e^ξ-e^ξ=(ν²-1)e^ξ.
+
+00:01:55.500 --> 00:01:58.833
+The tie probability: p_0=(ν²-1)e^ξ/((ν+e^ξ)(1+ν e^ξ)).
+
+00:02:02.233 --> 00:02:08.567
+At ν=3, ξ=1: p_+=0.475, p_0=0.415, p_-=0.109.
+
+00:02:08.567 --> 00:02:14.467
+At ν=1 the zone closes: no ties, and p_+=σ(ξ). That is Bradley–Terry.
+
+00:02:14.467 --> 00:02:19.700
+At zero margin and ν=1: a 50/50 guess, never a tie.
+
+00:02:19.700 --> 00:02:25.033
+Put e⁰=1 into p_0: at zero margin p_0=(ν²-1)/(ν+1)².
+
+00:02:25.033 --> 00:02:31.900
+Since ν²-1=(ν-1)(ν+1), one (ν+1) cancels.
+
+00:02:31.900 --> 00:02:35.367
+So p_0(0)=1/3 at ν=2,
+
+00:02:35.367 --> 00:02:41.000
+and 1/2 at ν=3: a zone of width 2log 3=2.20.
+
+00:02:41.000 --> 00:02:46.900
+A positive margin moves probability from - and from tie toward +.
+
+00:02:46.900 --> 00:02:51.800
+(ν-1)/(ν+1) is the tie rate at zero margin, not the share of ties in a dataset.
+
+00:02:52.300 --> 00:02:57.200
+Next: with ties allowed, which margin teaches the most?

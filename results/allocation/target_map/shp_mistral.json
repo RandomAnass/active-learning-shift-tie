@@ -1,0 +1,103 @@
+{
+ "points": [
+  {
+   "cell": "shp_mistral",
+   "target": "askacademia",
+   "lam": 0.5,
+   "arm": "pool_prop",
+   "pred_delta": 1.8742865346549897,
+   "obs_delta": -0.010811600387339304
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askacademia",
+   "lam": 0.5,
+   "arm": "design",
+   "pred_delta": 0.7270123416475593,
+   "obs_delta": -0.6249863677983525
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askacademia",
+   "lam": 0.8,
+   "arm": "pool_prop",
+   "pred_delta": 3.4705795502916525,
+   "obs_delta": -0.18416111790998668
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askacademia",
+   "lam": 0.8,
+   "arm": "design",
+   "pred_delta": 2.3350805437371003,
+   "obs_delta": -0.5683096811408106
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askacademia",
+   "lam": 1.0,
+   "arm": "pool_prop",
+   "pred_delta": 4.191919191919191,
+   "obs_delta": -0.37524424112643784
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askacademia",
+   "lam": 1.0,
+   "arm": "design",
+   "pred_delta": 3.7373737373737392,
+   "obs_delta": -0.7643325530188205
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askphysics",
+   "lam": 0.5,
+   "arm": "pool_prop",
+   "pred_delta": 1.6613116231197989,
+   "obs_delta": -0.08570841753029468
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askphysics",
+   "lam": 0.5,
+   "arm": "design",
+   "pred_delta": 1.5058530452999097,
+   "obs_delta": 0.023733056639663186
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askphysics",
+   "lam": 0.8,
+   "arm": "pool_prop",
+   "pred_delta": 1.8719828488100498,
+   "obs_delta": -0.4879589784134719
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askphysics",
+   "lam": 0.8,
+   "arm": "design",
+   "pred_delta": 2.861085238348071,
+   "obs_delta": 0.05631308191366147
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askphysics",
+   "lam": 1.0,
+   "arm": "pool_prop",
+   "pred_delta": 2.188782489740082,
+   "obs_delta": -0.4945255141156957
+  },
+  {
+   "cell": "shp_mistral",
+   "target": "askphysics",
+   "lam": 1.0,
+   "arm": "design",
+   "pred_delta": 3.830369357045149,
+   "obs_delta": -0.5115770820068755
+  }
+ ],
+ "spearman": -0.17482517482517487,
+ "pearson": -0.1828627146128487,
+ "sign_agreement": 0.16666666666666666
+}

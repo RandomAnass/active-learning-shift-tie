@@ -1,0 +1,55 @@
+{
+ "points": [
+  {
+   "cell": "shp_qwen",
+   "target": "legaladvice",
+   "lam": 0.5,
+   "arm": "pool_prop",
+   "pred_delta": -1.922428783261687,
+   "obs_delta": -1.0912120852738405
+  },
+  {
+   "cell": "shp_qwen",
+   "target": "legaladvice",
+   "lam": 0.5,
+   "arm": "design",
+   "pred_delta": -4.616539180392598,
+   "obs_delta": -2.513690902240673
+  },
+  {
+   "cell": "shp_qwen",
+   "target": "legaladvice",
+   "lam": 0.8,
+   "arm": "pool_prop",
+   "pred_delta": -1.9445265459795968,
+   "obs_delta": -2.181815035210366
+  },
+  {
+   "cell": "shp_qwen",
+   "target": "legaladvice",
+   "lam": 0.8,
+   "arm": "design",
+   "pred_delta": -4.930412188847777,
+   "obs_delta": -3.2583984811447197
+  },
+  {
+   "cell": "shp_qwen",
+   "target": "legaladvice",
+   "lam": 1.0,
+   "arm": "pool_prop",
+   "pred_delta": -1.3966480446927387,
+   "obs_delta": -3.2160947176766874
+  },
+  {
+   "cell": "shp_qwen",
+   "target": "legaladvice",
+   "lam": 1.0,
+   "arm": "design",
+   "pred_delta": -3.7709497206703912,
+   "obs_delta": -3.2255819936977015
+  }
+ ],
+ "spearman": 0.5428571428571429,
+ "pearson": 0.4127544214236747,
+ "sign_agreement": 1.0
+}
